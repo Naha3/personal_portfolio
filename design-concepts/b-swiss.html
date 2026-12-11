@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept B: Swiss Grid</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root { --white:#FFFFFF; --grey:#F1F2EF; --ink:#151815; --soft:#575D57; --rule:#D3D7CF; --green:#2C6A4D; --ochre:#B4701F; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--grey); color:var(--ink); font:15px/1.55 "Archivo",Arial,sans-serif; }
+  a { color:var(--green); text-underline-offset:3px; }
+  h1,h2,h3 { line-height:1.1; font-weight:700; }
+  :focus-visible { outline:2px solid var(--ochre); outline-offset:2px; }
+  .sheet { max-width:1200px; margin:0 auto; background:var(--white); border-inline:1px solid var(--rule); }
+
+  .top { position:sticky; top:0; z-index:10; background:var(--white); border-bottom:1px solid var(--ink); }
+  .top .sheet { display:flex; height:52px; border-inline-color:var(--rule); }
+  .brand { display:flex; align-items:center; padding:0 22px; font-stretch:118%; font-weight:700; color:var(--ink); text-decoration:none; border-right:1px solid var(--rule); white-space:nowrap; }
+  nav { display:flex; flex:1; }
+  nav a { flex:1; display:flex; align-items:center; padding:0 14px; color:var(--ink); text-decoration:none; border-right:1px solid var(--rule); transition:background-color .2s,color .2s; }
+  nav a:hover { background:var(--grey); }
+  nav a.active { background:var(--green); color:#fff; }
+  .top button[data-cv] { border:0; background:var(--ink); color:#fff; font:600 14px "Archivo",sans-serif; padding:0 22px; cursor:pointer; white-space:nowrap; }
+  .btn { display:inline-block; font:600 14px "Archivo",sans-serif; padding:12px 20px; border:1px solid var(--ink); background:#fff; color:var(--ink); cursor:pointer; text-decoration:none; transition:background-color .15s,color .15s,transform .1s; }
+  .btn:hover { background:var(--ink); color:#fff; }
+  .btn:active { transform:translateY(1px); }
+  .btn.main { background:var(--green); border-color:var(--green); color:#fff; }
+  .btn.main:hover { background:#1F5039; }
+
+  .hero { display:grid; grid-template-columns:7fr 5fr; border-bottom:1px solid var(--ink); }
+  .who { padding:56px 40px 40px; border-right:1px solid var(--rule); display:flex; flex-direction:column; }
+  .who h1 { font-stretch:122%; font-size:46px; font-weight:750; }
+  .who h2 { font-size:22px; font-weight:500; color:var(--green); margin-top:8px; }
+  .who p { font-size:17px; max-width:50ch; margin-top:22px; color:var(--soft); }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; margin-top:auto; padding-top:34px; }
+  .actions .btn + .btn { border-left:0; }
+  .actions .plain { margin-left:20px; font-weight:600; }
+  .spec { display:grid; grid-template-rows:repeat(4,1fr); }
+  .spec div { padding:18px 24px; border-bottom:1px solid var(--rule); display:grid; grid-template-columns:120px 1fr; gap:14px; align-content:center; }
+  .spec div:last-child { border:0; }
+  .spec dt { color:var(--soft); font-size:13px; padding-top:3px; }
+  .spec dd { font-size:17px; font-weight:600; line-height:1.35; }
+  .who > * { animation:in .45s both ease-out; }
+  .who > :nth-child(2) { animation-delay:.06s; } .who > :nth-child(3) { animation-delay:.12s; } .who > :nth-child(4) { animation-delay:.18s; }
+  .spec div { animation:in .45s both ease-out; animation-delay:.2s; }
+  @keyframes in { from { opacity:0; transform:translateX(-8px); } }
+
+  section[id] { scroll-margin-top:52px; }
+  .band { display:grid; grid-template-columns:240px 1fr; border-bottom:1px solid var(--ink); }
+  .band > h2 { padding:34px 24px; font-size:21px; border-right:1px solid var(--rule); }
+  .band > .body { min-width:0; }
+  .pad { padding:34px 32px; }
+  .cols { columns:2; column-gap:32px; font-size:17px; }
+  .cols p + p { margin-top:12px; }
+
+  .matrix > div { display:grid; grid-template-columns:200px 1fr; border-bottom:1px solid var(--rule); }
+  .matrix > div:last-child { border:0; }
+  .matrix dt { padding:14px 22px; font-weight:700; background:var(--grey); }
+  .matrix dd { display:flex; flex-wrap:wrap; }
+  .matrix span { display:flex; align-items:center; gap:8px; padding:14px 18px; border-right:1px solid var(--rule); transition:background-color .15s; }
+  .matrix span:hover { background:var(--grey); }
+  .matrix img { width:18px; height:18px; }
+
+  /* career chart: columns are half years from 2020 to the end of 2026 */
+  .chart { padding:28px 32px 24px; border-bottom:1px solid var(--rule); overflow-x:auto; }
+  .chart .grid { min-width:560px; display:grid; grid-template-columns:170px repeat(14,1fr); row-gap:8px; align-items:center; font-size:13px; }
+  .chart .year { grid-column:span 2; border-left:1px solid var(--rule); padding-left:6px; color:var(--soft); }
+  .chart .label { grid-column:1; font-weight:600; }
+  .chart .bar { height:18px; background:var(--green); transform-origin:left; animation:grow .9s both cubic-bezier(.2,.7,.2,1); animation-timeline:view(); animation-range:entry 0% cover 30%; }
+  .chart .bar.study { background:var(--rule); }
+  .chart .bar.intern { background:var(--ochre); }
+  @keyframes grow { from { transform:scaleX(0); } }
+
+  .job { display:grid; grid-template-columns:130px 1fr 190px; gap:24px; padding:26px 32px; border-bottom:1px solid var(--rule); }
+  .job:last-child { border:0; }
+  .job.current { box-shadow:inset 4px 0 var(--green); }
+  .job time { font-weight:600; }
+  .job h3 { font-size:21px; }
+  .job.current h3 { font-size:26px; }
+  .job .where { color:var(--soft); margin:2px 0 10px; }
+  .job ul { padding-left:16px; }
+  .job .tech { list-style:none; padding:0; font-size:13px; border-top:1px solid var(--ink); align-self:start; }
+  .job .tech li { padding:5px 0; border-bottom:1px solid var(--rule); }
+
+  .index { width:100%; border-collapse:collapse; }
+  .index th { text-align:left; font-size:13px; color:var(--soft); font-weight:500; padding:12px 18px; border-bottom:1px solid var(--ink); }
+  .index td { padding:16px 18px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  .index tr[aria-selected="true"] { background:var(--grey); box-shadow:inset 4px 0 var(--ochre); }
+  .index button { font:700 17px "Archivo",sans-serif; background:none; border:0; cursor:pointer; text-align:left; color:var(--ink); text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--rule); }
+  .index button:hover { text-decoration-color:var(--green); }
+  .detail { display:grid; grid-template-columns:1fr 1fr; gap:32px; padding:28px 32px; animation:in .3s ease-out; }
+  .detail h3 { font-size:22px; margin-bottom:10px; }
+  .detail dt { font-size:13px; color:var(--soft); margin-top:10px; }
+  .flow { display:grid; gap:0; align-content:start; text-align:center; font-size:13px; }
+  .flow div { border:1px solid var(--ink); padding:9px; }
+  .flow ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:1px; background:var(--rule); border:1px solid var(--rule); }
+  .flow li { background:#fff; padding:10px 6px; }
+  .flow i { display:block; width:1px; height:18px; background:var(--ink); margin:0 auto; }
+
+  .journey-head { display:flex; justify-content:space-between; padding:18px 32px; border-bottom:1px solid var(--rule); font-weight:600; }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); }
+  fieldset { border:0; border-right:1px solid var(--rule); padding:24px; min-width:0; transition:opacity .25s,background-color .25s; border-top:4px solid var(--rule); }
+  fieldset:last-child { border-right:0; }
+  fieldset.current { border-top-color:var(--green); }
+  fieldset.waiting { opacity:.35; background:var(--grey); }
+  legend { float:left; width:100%; font-weight:700; font-size:17px; margin-bottom:16px; min-height:2.4em; }
+  legend + * { clear:left; }
+  .opts { display:grid; }
+  .opt input { position:absolute; opacity:0; }
+  .opt span { display:block; padding:10px 12px; border:1px solid var(--rule); margin-top:-1px; cursor:pointer; }
+  .opt input:checked + span { background:var(--green); border-color:var(--green); color:#fff; }
+  .opt input:focus-visible + span { outline:2px solid var(--ochre); outline-offset:1px; }
+  .field { display:block; margin-top:12px; font-size:13px; color:var(--soft); }
+  .field input { width:100%; font:15px "Archivo",sans-serif; padding:9px 10px; border:1px solid var(--rule); color:var(--ink); }
+  .field:first-of-type { margin-top:0; }
+  .controls { display:flex; align-items:center; gap:0; padding:18px 32px; border-top:1px solid var(--rule); }
+  .controls .btn + .btn { border-left:0; }
+  .controls .btn:disabled { opacity:.35; cursor:default; }
+  [data-error] { color:#B42318; margin-left:18px; }
+  .done { padding:36px 32px; }
+  .done h3 { font-size:24px; margin-bottom:8px; }
+  .proto { display:inline-block; background:#FBEBD3; padding:4px 10px; font-size:13px; margin-bottom:16px; }
+
+  footer .sheet { padding:24px 32px 40px; display:flex; flex-wrap:wrap; gap:20px; color:var(--soft); }
+
+  @media (max-width:860px) {
+    .top .sheet { flex-wrap:wrap; height:auto; }
+    .brand { flex:1; height:46px; }
+    .top button[data-cv] { height:46px; }
+    nav { order:3; flex-basis:100%; height:38px; border-top:1px solid var(--rule); }
+    nav a { justify-content:center; padding:0 4px; font-size:13px; }
+    section[id] { scroll-margin-top:84px; }
+    .hero, .band { grid-template-columns:1fr; }
+    .who { border-right:0; border-bottom:1px solid var(--rule); padding:32px 22px; }
+    .who h1 { font-size:34px; font-stretch:112%; } .who h2 { font-size:19px; }
+    .spec div { grid-template-columns:100px 1fr; padding:13px 22px; }
+    .band > h2 { border-right:0; border-bottom:1px solid var(--rule); padding:20px 22px; }
+    .cols { columns:1; } .pad, .detail, .chart { padding:22px; }
+    .chart .grid { min-width:0; grid-template-columns:92px repeat(14,minmax(0,1fr)); font-size:11px; }
+    .chart .year { padding-left:2px; }
+    .matrix > div { grid-template-columns:1fr; }
+    .matrix span { padding:10px 14px; }
+    .job { grid-template-columns:1fr; gap:8px; padding:22px; }
+    .index th:not(:first-child), .index td:not(:first-child) { display:none; }
+    .detail, .steps { grid-template-columns:1fr; }
+    fieldset { border-right:0; }
+    fieldset.waiting { display:none; }
+    .journey-head, .controls { padding-inline:22px; }
+    .controls { flex-wrap:wrap; } [data-error] { margin:10px 0 0; width:100%; }
+  }
+  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="top"><div class="sheet">
+  <a class="brand" href="#top">Noman Hussain</a>
+  <nav data-nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <button type="button" data-cv>Download CV</button>
+</div></header>
+
+<main id="top" class="sheet">
+  <section class="hero">
+    <div class="who">
+      <h1>Noman Hussain</h1>
+      <h2>Salesforce Developer and AI Automation Engineer</h2>
+      <p>I build on Salesforce with Apex, Lightning Web Components and Flows, and connect it to web applications and AI automation built with Next.js, Angular, NestJS and FastAPI.</p>
+      <div class="actions">
+        <a class="btn main" href="#projects">View projects</a>
+        <button type="button" class="btn" data-cv>Download CV</button>
+        <a class="plain" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <dl class="spec">
+      <div><dt>Current role</dt><dd>Salesforce Developer, since 2024</dd></div>
+      <div><dt>Main stack</dt><dd>Salesforce, Next.js, NestJS, FastAPI, Angular</dd></div>
+      <div><dt>Location</dt><dd>Lahore, Pakistan</dd></div>
+      <div><dt>Education</dt><dd>BS Information Technology, University of Education, 2024</dd></div>
+    </dl>
+  </section>
+
+  <section id="about" class="band">
+    <h2>About</h2>
+    <div class="body pad cols">
+      <p>I’m a developer with a degree in Information Technology. My main work is on the Salesforce platform, and I connect it to the other systems a business runs on through APIs and automation.</p>
+      <p>I also build web applications with Next.js, Angular, NestJS and FastAPI, and bring a deep learning background to AI features that remove repetitive work.</p>
+    </div>
+  </section>
+
+  <section id="skills" class="band">
+    <h2>Technical skills</h2>
+    <dl class="body matrix">
+      <div><dt>CRM and enterprise</dt><dd><span><img src="../assets/img/stack/salesforce.svg" alt="">Salesforce</span><span>Apex</span><span>Lightning Web Components</span><span>SOQL</span><span>Flows</span></dd></div>
+      <div><dt>Languages</dt><dd><span>TypeScript</span><span>JavaScript</span><span>Python</span></dd></div>
+      <div><dt>Frontend</dt><dd><span><img src="../assets/img/stack/nextjs.svg" alt="">Next.js</span><span><img src="../assets/img/stack/angular.svg" alt="">Angular</span><span>React</span><span>HTML and SCSS</span></dd></div>
+      <div><dt>Backend and APIs</dt><dd><span><img src="../assets/img/stack/nestjs.svg" alt="">NestJS</span><span><img src="../assets/img/stack/fastapi.svg" alt="">FastAPI</span><span>Node.js</span><span>Flask</span><span>REST APIs</span></dd></div>
+      <div><dt>AI and data</dt><dd><span>Deep learning</span><span>CNNs</span><span>NumPy</span><span>Pandas</span></dd></div>
+      <div><dt>Tools</dt><dd><span>Git</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="experience" class="band">
+    <h2>Experience</h2>
+    <div class="body">
+      <div class="chart" role="img" aria-label="Career chart from 2020 to 2026: degree 2020 to 2024, internship 2023, web developer and Salesforce developer from 2024">
+        <div class="grid">
+          <span></span><span class="year">2020</span><span class="year">2021</span><span class="year">2022</span><span class="year">2023</span><span class="year">2024</span><span class="year">2025</span><span class="year">2026</span>
+          <span class="label">Salesforce Developer</span><span class="bar" style="grid-column:10 / 16"></span>
+          <span class="label">Web Developer</span><span class="bar" style="grid-column:10 / 16"></span>
+          <span class="label">Intern</span><span class="bar intern" style="grid-column:8 / 10"></span>
+          <span class="label">BS degree</span><span class="bar study" style="grid-column:2 / 12"></span>
+        </div>
+      </div>
+      <article class="job current">
+        <time>2024 to present</time>
+        <div>
+          <h3>Salesforce Developer</h3>
+          <p class="where">Company name needed, Lahore</p>
+          <ul><li>Build business logic and interfaces with Apex and Lightning Web Components.</li><li>Automate processes with Flows, triggers and scheduled jobs.</li><li>Integrate Salesforce with external systems and AI services through REST APIs.</li></ul>
+        </div>
+        <ul class="tech"><li>Apex</li><li>Lightning Web Components</li><li>SOQL and Flows</li><li>REST APIs</li></ul>
+      </article>
+      <article class="job">
+        <time>2024 to present</time>
+        <div>
+          <h3>Web Developer</h3>
+          <p class="where">Company name needed, Lahore</p>
+          <ul><li>Build responsive web applications with Next.js and Angular.</li><li>Develop backend services and REST APIs with NestJS and FastAPI.</li><li>Work with clients on requirements and deliver custom solutions.</li></ul>
+        </div>
+        <ul class="tech"><li>Next.js and Angular</li><li>NestJS and FastAPI</li><li>TypeScript</li></ul>
+      </article>
+      <article class="job">
+        <time>2023</time>
+        <div>
+          <h3>Software Developer Intern</h3>
+          <p class="where">Codedeskstudio, Pakistan, internship</p>
+          <ul><li>Built and integrated REST APIs with FastAPI for web and mobile applications.</li><li>Worked on backend architecture and deployment in an agile team.</li></ul>
+        </div>
+        <ul class="tech"><li>Python</li><li>FastAPI</li><li>REST APIs</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="band">
+    <h2>Selected projects</h2>
+    <div class="body">
+      <table class="index">
+        <thead><tr><th>Project</th><th>Problem</th><th>Method</th></tr></thead>
+        <tbody>
+          <tr data-project="0" aria-selected="true"><td><button type="button">Chest X-ray classification</button></td><td>COVID-19, pneumonia or normal</td><td>Five models</td></tr>
+          <tr data-project="1" aria-selected="false"><td><button type="button">Autism Detection System</button></td><td>Early autism detection</td><td>Custom CNN</td></tr>
+          <tr data-project="2" aria-selected="false"><td><button type="button">Brain tumor detection</button></td><td>Tumors in medical images</td><td>Paired architectures</td></tr>
+        </tbody>
+      </table>
+      <div class="detail" data-detail="0">
+        <div><h3>Chest X-ray classification</h3><p>An image classification system with a web interface for trying it.</p><dl><dt>Technologies</dt><dd>Python, Flask, HTML, CSS, JavaScript</dd><dt>Outcome</dt><dd>Accuracy figures needed</dd></dl></div>
+        <div class="flow"><div>X-ray image</div><i></i><ul><li>ResNet-50</li><li>VGG16</li><li>GoogleNet</li><li>Inception-V3</li><li>Custom CNN</li></ul><i></i><div>COVID-19, pneumonia or normal</div></div>
+      </div>
+      <div class="detail" data-detail="1" hidden>
+        <div><h3>Autism Detection System</h3><p>A non-linear classification model built from scratch and deployed as a web application.</p><dl><dt>Technologies</dt><dd>Python, Flask, HTML, CSS, JavaScript</dd><dt>Outcome</dt><dd>Accuracy figures needed</dd></dl></div>
+        <div class="flow"><div>Input image</div><i></i><ul><li>Custom non-linear CNN</li></ul><i></i><div>Classification</div></div>
+      </div>
+      <div class="detail" data-detail="2" hidden>
+        <div><h3>Brain tumor detection</h3><p>A classification pipeline that compares a CNN with three paired architectures.</p><dl><dt>Technologies</dt><dd>Python, deep learning models</dd><dt>Outcome</dt><dd>Accuracy figures needed</dd></dl></div>
+        <div class="flow"><div>Medical image</div><i></i><ul><li>CNN</li><li>ResNet with VGG16</li><li>Inception-V3 with ResNet</li><li>GoogleNet with Inception-V3</li></ul><i></i><div>Tumor detection</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>Education</h2>
+    <div class="body"><article class="job"><time>2020 to 2024</time><div><h3>Bachelor of Information Technology</h3><p class="where">University of Education, Vehari</p></div></article></div>
+  </section>
+
+  <section id="contact" class="band">
+    <h2>Contact</h2>
+    <div class="body" data-journey data-columns>
+      <form novalidate>
+        <div class="journey-head"><span>Three quick steps</span><span data-count></span></div>
+        <div class="steps">
+          <fieldset data-step="1"><legend>What would you like to discuss?</legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="purpose" value="a job opportunity"><span>Recruitment or job opportunity</span></label>
+              <label class="opt"><input type="radio" name="purpose" value="a freelance project"><span>Freelance project</span></label>
+              <label class="opt"><input type="radio" name="purpose" value="a technical collaboration"><span>Technical collaboration</span></label>
+              <label class="opt"><input type="radio" name="purpose" value="something else"><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <fieldset data-step="2"><legend>Tell me a little more.</legend>
+            <div class="opts" data-context></div>
+            <label class="field">Anything to add (optional)<input name="note" autocomplete="off"></label>
+          </fieldset>
+          <fieldset data-step="3"><legend>Where can I reach you?</legend>
+            <label class="field">Email address or phone number<input name="reach" autocomplete="email"></label>
+            <label class="field">Your name (optional)<input name="who" autocomplete="name"></label>
+            <label class="field">Company (optional)<input name="company" autocomplete="organization"></label>
+          </fieldset>
+        </div>
+        <div class="controls"><button type="button" class="btn" data-back>Back</button><button type="submit" class="btn main" data-next>Continue</button><p data-error role="alert"></p></div>
+      </form>
+      <div class="done" data-done hidden tabindex="-1">
+        <p class="proto">Prototype: nothing was sent. This is how the confirmation will look.</p>
+        <h3>Thank you for reaching out.</h3>
+        <p>Your request has been received. I’ll get back to you shortly.</p>
+        <p style="margin-top:18px"><button type="button" class="btn" data-restart>Start again</button></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="sheet"><a href="https://github.com/Naha3">GitHub</a><a href="https://www.linkedin.com/in/naha-606547289/">LinkedIn</a><span>Design prototype. Experience details still need your confirmation.</span></div></footer>
+<script src="shared.js"></script>
+<script>
+  // project index: choosing a row shows its detail below
+  document.querySelectorAll('[data-project]').forEach(function (row) {
+    row.addEventListener('click', function () {
+      document.querySelectorAll('[data-project]').forEach(function (r) { r.setAttribute('aria-selected', r === row); });
+      document.querySelectorAll('[data-detail]').forEach(function (d) { d.hidden = d.dataset.detail !== row.dataset.project; });
+    });
+  });
+</script>
+</body>
+</html>

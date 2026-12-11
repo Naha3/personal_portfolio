@@ -1,380 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Noman Hussain | Salesforce Developer</title>
-  <meta name="description" content="Noman Hussain, Salesforce Developer and AI automation engineer in Lahore.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noman Hussain | Salesforce Developer and AI Automation Engineer</title>
+  <meta name="description" content="Noman Hussain is a Salesforce Developer and AI Automation Engineer in Lahore, working with Apex, Lightning Web Components, Next.js, Angular, NestJS and FastAPI.">
+  <meta name="author" content="Noman Hussain">
+  <meta name="theme-color" content="#F3F1FC">
 
-  <link href="assets/img/favicon.webp" rel="icon">
-  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <!-- Social previews. After deploying, make og:image an absolute URL and add og:url and a canonical link (see README.md). -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Noman Hussain">
+  <meta property="og:title" content="Noman Hussain | Salesforce Developer and AI Automation Engineer">
+  <meta property="og:description" content="Salesforce, web applications and AI automation. Experience, projects and contact.">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/css/brightman.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <noscript><style>
+    dialog { display: block; position: static; margin: 0 0 16px; max-height: none; }
+    dialog form, .journey, [data-open] { display: none !important; }
+  </style></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Noman Hussain",
+    "jobTitle": "Salesforce Developer and AI Automation Engineer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Education" },
+    "knowsAbout": ["Salesforce", "Apex", "Lightning Web Components", "Next.js", "Angular", "NestJS", "FastAPI", "Deep learning"],
+    "sameAs": ["https://github.com/Naha3", "https://www.linkedin.com/in/naha-606547289/"]
+  }
+  </script>
 </head>
-
 <body>
 
-  <header class="top">
-    <div class="wrap">
-      <a href="index.html" class="brand"><img src="assets/img/my-profile-img-2.jpg" alt="">Noman Hussain</a>
-      <ul class="nav-links" id="nav">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#resume">Experience</a></li>
-        <li><a href="#portfolio">Portfolio</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <div class="top-actions">
-        <a class="phone" href="tel:+923170617459">0317 0617459</a>
-        <a class="btn btn-small" href="#contact">Contact me</a>
-        <button type="button" class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i class="bi bi-list"></i></button>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="pill">
+    <a class="brand" href="#main">Noman Hussain</a>
+    <nav aria-label="Sections">
+      <span class="indicator" aria-hidden="true"></span>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <!-- Reads "Request CV" until cvFile is set in assets/js/config.js -->
+    <a class="btn main" href="#contact" data-cv>Request CV</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Professional profile</p>
+      <h1>Noman Hussain</h1>
+      <p class="role">Salesforce Developer and AI Automation Engineer</p>
+      <p class="intro">I connect Salesforce with web applications and AI automation, so business processes run without manual handoffs.</p>
+      <div class="actions">
+        <a class="btn main" href="#projects">View projects</a>
+        <a class="btn" href="#contact" data-cv data-cv-icon>Request CV</a>
+        <a class="plain" href="#contact">Contact me</a>
       </div>
     </div>
-  </header>
 
-  <main>
-
-    <section id="hero" class="hero">
-      <div class="wrap">
-        <p class="eyebrow">Welcome to my portfolio</p>
-        <h1 class="display">Noman <em>Hussain</em></h1>
-        <div class="hero-row">
-          <p class="hero-role">I'm <span class="typed" data-typed-items="<img class='typed-icon' src='assets/img/stack/salesforce.svg' alt=''>Salesforce Developer, <img class='typed-icon' src='assets/img/stack/nextjs.svg' alt=''>Next.js Developer, <img class='typed-icon' src='assets/img/stack/nestjs.svg' alt=''>NestJS Developer, <img class='typed-icon' src='assets/img/stack/fastapi.svg' alt=''>FastAPI Developer, <img class='typed-icon' src='assets/img/stack/angular.svg' alt=''>Angular Developer">Salesforce Developer</span></p>
-          <div class="paren">
-            <span class="logos"><img src="assets/img/stack/salesforce.svg" alt=""><img src="assets/img/stack/nextjs.svg" alt=""><img src="assets/img/stack/nestjs.svg" alt=""><img src="assets/img/stack/fastapi.svg" alt=""><img src="assets/img/stack/angular.svg" alt=""></span>
-            <p>A <b>Salesforce and AI automation</b> developer based in Lahore.</p>
-          </div>
+    <div class="hero-map">
+      <div class="map">
+        <p>How my work fits together. Choose a part.</p>
+        <div class="nodes">
+          <button type="button" class="node" aria-pressed="true" data-says="Apex, Lightning Web Components, SOQL and Flows for business logic, screens and automated processes."><img src="assets/img/stack/salesforce.svg" alt="" width="26" height="26">Salesforce<small>Platform and CRM</small></button>
+          <span class="wire" aria-hidden="true"></span>
+          <button type="button" class="node" aria-pressed="false" data-says="REST APIs with NestJS and FastAPI that move data between Salesforce and other systems."><img src="assets/img/stack/nestjs.svg" alt="" width="26" height="26">Integration APIs<small>NestJS and FastAPI</small></button>
+          <span class="wire v" aria-hidden="true"></span><span></span><span class="wire v" aria-hidden="true"></span>
+          <button type="button" class="node" aria-pressed="false" data-says="Deep learning models and automation that take over repetitive work."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="12" r="2.4"/><path d="M7.200 7.200 16.800 11M7.200 16.800 16.800 13"/></svg>AI automation<small>Python and CNNs</small></button>
+          <span class="wire" aria-hidden="true"></span>
+          <button type="button" class="node" aria-pressed="false" data-says="Responsive web applications with Next.js and Angular for the people using the system."><img src="assets/img/stack/nextjs.svg" alt="" width="26" height="26">Web apps<small>Next.js and Angular</small></button>
         </div>
-        <div class="hero-cta">
-          <a href="#portfolio" class="btn">View my work <i class="bi bi-arrow-up-right"></i></a>
-          <a href="#contact" class="btn btn-line">Get in touch</a>
-        </div>
+        <p class="says" data-says-box aria-live="polite">Apex, Lightning Web Components, SOQL and Flows for business logic, screens and automated processes.</p>
       </div>
-    </section>
-
-    <section class="intro" aria-label="Introduction">
-      <div class="wrap">
-        <div class="panel">
-          <p class="statement" data-words>I’m a Salesforce Developer and AI engineer with a Bachelor's degree in Information Technology. I build on the Salesforce platform with Apex, Lightning Web Components and Flows, and connect it to the rest of a business through APIs and automation.</p>
-          <a href="#contact" class="badge-spin" aria-label="Get in touch">
-          <svg viewBox="0 0 128 128" aria-hidden="true"><path id="ring-intro" fill="none" d="M64 14a50 50 0 1 1 0 100a50 50 0 1 1 0-100"/><text><textPath href="#ring-intro" textLength="306">Get in touch • Get in touch •</textPath></text></svg>
-          <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-        </a>
-          <div class="stats">
-            <div class="stat"><strong class="purecounter" data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1.4">5</strong><b>Happy Clients</b><small>achieving satisfaction every time</small></div>
-            <div class="stat"><strong class="purecounter" data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1.4">5</strong><b>Projects</b><small>bringing ideas to life with creativity and precision</small></div>
-            <div class="stat"><strong class="purecounter" data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1.4">1453</strong><b>Hours Of Support</b><small>providing reliable support around the clock</small></div>
-            <div class="stat"><strong class="purecounter" data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1.4">32</strong><b>Hard Workers</b><small>dedicated to delivering results through effort and passion</small></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="block">
-      <div class="wrap about-grid">
-        <img src="assets/img/my-profile-img.jpg" alt="" data-aos="fade-up">
-        <div data-aos="fade-up">
-          <h2>Salesforce Developer &amp; <em>AI Automation</em> Engineer.</h2>
-          <p>Alongside that, I develop web applications with Next.js, Angular, NestJS and FastAPI, and use my deep learning background to build AI features that take repetitive work off people's plates.</p>
-          <p>I believe in delivering quality through dedication and thoughtful execution. I take pride in tackling challenges, solving complex problems, and building digital experiences that are both efficient and impactful. With a strong sense of responsibility and a commitment to continuous growth, I strive to exceed expectations and bring value to every project I take on.</p>
-          <p>No challenge is too unusual—every project is an opportunity to create something meaningful.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="block pt-0">
-      <h2 class="visually-hidden">My stack</h2>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>My stack <i class="bi bi-arrow-up-right"></i></span><span>My stack <i class="bi bi-arrow-up-right"></i></span><span>My stack <i class="bi bi-arrow-up-right"></i></span><span>My stack <i class="bi bi-arrow-up-right"></i></span><span>My stack <i class="bi bi-arrow-up-right"></i></span><span>My stack <i class="bi bi-arrow-up-right"></i></span><span>My stack <i class="bi bi-arrow-up-right"></i></span><span>My stack <i class="bi bi-arrow-up-right"></i></span></div></div>
-      <div class="wrap">
-        <p class="lead-text">The stacks I work with: Salesforce on the platform side, Next.js and Angular on the front end, NestJS and FastAPI on the back end, with AI and automation across all of them.</p>
-        <div class="stagger">
-        <article class="tile tile-night">
-          <span class="num">{ 01 }</span>
-          <div class="art"><img src="assets/img/stack/salesforce.svg" alt=""></div>
-          <h3><a href="skill.html?name=salesforce" class="stretched-link">Salesforce</a></h3>
-          <p>Apex · Lightning Web Components · SOQL · Flows · Integrations</p>
-        </article>
-        <article class="tile ">
-          <span class="num">{ 02 }</span>
-          <div class="art"><img src="assets/img/stack/nextjs.svg" alt=""></div>
-          <h3><a href="skill.html?name=next-js" class="stretched-link">Next.js</a></h3>
-          <p>React · TypeScript · Server rendering · Responsive UI</p>
-        </article>
-        <article class="tile tile-lav">
-          <span class="num">{ 03 }</span>
-          <div class="art"><img src="assets/img/stack/angular.svg" alt=""></div>
-          <h3><a href="skill.html?name=angular" class="stretched-link">Angular</a></h3>
-          <p>TypeScript · RxJS · SCSS · Components</p>
-        </article>
-        <article class="tile tile-purple">
-          <span class="num">{ 04 }</span>
-          <div class="art"><img src="assets/img/stack/nestjs.svg" alt=""></div>
-          <h3><a href="skill.html?name=nestjs" class="stretched-link">NestJS</a></h3>
-          <p>Node.js · TypeScript · REST APIs · Authentication</p>
-        </article>
-        <article class="tile ">
-          <span class="num">{ 05 }</span>
-          <div class="art"><img src="assets/img/stack/fastapi.svg" alt=""></div>
-          <h3><a href="skill.html?name=fastapi" class="stretched-link">FastAPI</a></h3>
-          <p>Python · REST APIs · Authentication · Databases</p>
-        </article>
-        <article class="tile tile-night">
-          <span class="num">{ 06 }</span>
-          <div class="art"><i class="bi bi-robot" aria-hidden="true"></i></div>
-          <h3><a href="skill.html?name=ai-automation" class="stretched-link">AI &amp; Automation</a></h3>
-          <p>Deep learning · CNN models · Workflow automation</p>
-        </article>
-        <div class="tile tile-plain">
-          <h3>Which stack do you need?</h3>
-          <p>Send me a request and I will get back to you.</p>
-          <a href="#contact" class="btn btn-small">Send a request <i class="bi bi-arrow-up-right"></i></a>
-        </div>
-        </div>
-
-        <div class="panel sphere-panel" data-aos="fade-up">
-          <h3>Explore the stack</h3>
-          <canvas id="skillSphere" role="img" aria-label="Interactive 3D sphere of my stack: Salesforce, Apex, Next.js, Angular, NestJS, FastAPI, AI automation and more"></canvas>
-          <p class="hint">Drag to spin the sphere, click a word to open it</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="save" aria-label="What automation does">
-      <div class="wrap">
-        <h2>Automate the<br>busywork, <em>save</em><br>your team’s <em>time</em></h2>
-        <div class="floaters">
-          <div class="float-card" data-speed="-0.12"><strong>1</strong><p>Flows and Apex take over the manual steps in your Salesforce processes.</p></div>
-          <div class="float-card" data-speed="-0.22"><strong>2</strong><p>APIs connect Salesforce with the other systems your business runs on.</p></div>
-          <div class="float-card" data-speed="-0.08"><strong>3</strong><p>AI features handle repetitive work that needed a person at every step.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="resume" class="block">
-      <h2 class="visually-hidden">Experience</h2>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Experience <i class="bi bi-arrow-up-right"></i></span><span>Experience <i class="bi bi-arrow-up-right"></i></span><span>Experience <i class="bi bi-arrow-up-right"></i></span><span>Experience <i class="bi bi-arrow-up-right"></i></span><span>Experience <i class="bi bi-arrow-up-right"></i></span><span>Experience <i class="bi bi-arrow-up-right"></i></span><span>Experience <i class="bi bi-arrow-up-right"></i></span><span>Experience <i class="bi bi-arrow-up-right"></i></span></div></div>
-      <div class="wrap">
-        <p class="lead-text">Salesforce Developer and AI automation engineer who builds on the Salesforce platform and delivers web applications from initial concept to fully deployed solution.</p>
-        <ol class="rows">
-          <li data-aos="fade-up">
-            <span class="num">{ 01 }</span>
-            <div>
-              <h3>Salesforce Developer</h3>
-              <p class="meta"><span>2024 - Present</span><span>Lahore, Punjab, Pakistan</span></p>
-            </div>
-            <div class="body"><ul><li>Develop custom business logic and user interfaces with Apex and Lightning Web Components.</li><li>Automate business processes with Flows, triggers and scheduled jobs.</li><li>Integrate Salesforce with external systems and AI services through REST APIs.</li><li>Maintain data models, access permissions and test coverage for reliable deployments.</li></ul></div>
-          </li>
-          <li data-aos="fade-up">
-            <span class="num">{ 02 }</span>
-            <div>
-              <h3>Web Developer</h3>
-              <p class="meta"><span>2024 - Present</span><span>Lahore, Punjab, Pakistan</span></p>
-            </div>
-            <div class="body"><ul><li>Build responsive, user-friendly web applications with Next.js and Angular.</li><li>Develop backend services and RESTful APIs with NestJS and FastAPI.</li><li>Collaborate with clients to understand requirements and deliver custom solutions optimized for performance and accessibility.</li><li>Integrate third-party APIs, manage hosting environments, and ensure cross-browser and cross-device compatibility.</li></ul></div>
-          </li>
-          <li data-aos="fade-up">
-            <span class="num">{ 03 }</span>
-            <div>
-              <h3>Software Developer Intern</h3>
-              <p class="meta"><span>2023</span><span>Codedeskstudio, Pakistan</span></p>
-            </div>
-            <div class="body"><p>Completed a Software development internship focusing on building and integrating RESTful APIs using FastAPI. Gained experience in backend architecture, deployment practices, and collaborating in an agile environment for both web and mobile applications.</p></div>
-          </li>
-          <li data-aos="fade-up">
-            <span class="num">{ 04 }</span>
-            <div>
-              <h3>Bachelor of Information Technology</h3>
-              <p class="meta"><span>2020 - 2024</span><span>University of Education, Vehari</span></p>
-            </div>
-            <div class="body"><p>Completed a comprehensive program focused on software development, web technologies, and data systems. Gained hands-on experience in real-world projects and honed skills in programming, problem-solving, and deep learning integration.</p></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="portfolio" class="block pt-0">
-      <h2 class="visually-hidden">Portfolio</h2>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Portfolio <i class="bi bi-arrow-up-right"></i></span><span>Portfolio <i class="bi bi-arrow-up-right"></i></span><span>Portfolio <i class="bi bi-arrow-up-right"></i></span><span>Portfolio <i class="bi bi-arrow-up-right"></i></span><span>Portfolio <i class="bi bi-arrow-up-right"></i></span><span>Portfolio <i class="bi bi-arrow-up-right"></i></span><span>Portfolio <i class="bi bi-arrow-up-right"></i></span><span>Portfolio <i class="bi bi-arrow-up-right"></i></span></div></div>
-      <div class="wrap">
-        <div class="projects">
-          <article class="project" data-aos="fade-up">
-            <div class="shot">
-              <img src="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Chest X-ray Classification" loading="lazy">
-              <a href="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg" class="zoom glightbox" data-gallery="projects" title="Chest X-ray Classification" aria-label="Enlarge image of Chest X-ray Classification"><i class="bi bi-zoom-in"></i></a>
-            </div>
-            <span class="num">{ 01 }</span>
-            <h3><a href="portfolio-details.html?project=chest-xray">Chest X-ray Classification</a></h3>
-            <p>A deep learning image classification system using ResNet-50, VGG16, GoogleNet, Inception-V3 and a custom CNN to detect COVID-19, pneumonia and normal cases, with a Flask web interface.</p>
-            <a href="portfolio-details.html?project=chest-xray">More details <i class="bi bi-arrow-up-right"></i></a>
-          </article>
-          <article class="project" data-aos="fade-up">
-            <div class="shot">
-              <img src="https://images.pexels.com/photos/3825578/pexels-photo-3825578.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Autism Detection System" loading="lazy">
-              <a href="https://images.pexels.com/photos/3825578/pexels-photo-3825578.jpeg" class="zoom glightbox" data-gallery="projects" title="Autism Detection System" aria-label="Enlarge image of Autism Detection System"><i class="bi bi-zoom-in"></i></a>
-            </div>
-            <span class="num">{ 02 }</span>
-            <h3><a href="portfolio-details.html?project=autism">Autism Detection System</a></h3>
-            <p>A non-linear CNN classification model built from scratch for early autism detection, deployed as a Flask web application.</p>
-            <a href="portfolio-details.html?project=autism">More details <i class="bi bi-arrow-up-right"></i></a>
-          </article>
-          <article class="project" data-aos="fade-up">
-            <div class="shot">
-              <img src="https://images.pexels.com/photos/3825567/pexels-photo-3825567.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Brain Tumor Detection" loading="lazy">
-              <a href="https://images.pexels.com/photos/3825567/pexels-photo-3825567.jpeg" class="zoom glightbox" data-gallery="projects" title="Brain Tumor Detection" aria-label="Enlarge image of Brain Tumor Detection"><i class="bi bi-zoom-in"></i></a>
-            </div>
-            <span class="num">{ 03 }</span>
-            <h3><a href="portfolio-details.html?project=brain-tumor">Brain Tumor Detection</a></h3>
-            <p>An image classification pipeline using CNN, ResNet + VGG16, Inception-V3 + ResNet and GoogleNet + Inception-V3 to detect brain tumors from medical images.</p>
-            <a href="portfolio-details.html?project=brain-tumor">More details <i class="bi bi-arrow-up-right"></i></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="services" class="block pt-0">
-      <h2 class="visually-hidden">Services</h2>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Services <i class="bi bi-arrow-up-right"></i></span><span>Services <i class="bi bi-arrow-up-right"></i></span><span>Services <i class="bi bi-arrow-up-right"></i></span><span>Services <i class="bi bi-arrow-up-right"></i></span><span>Services <i class="bi bi-arrow-up-right"></i></span><span>Services <i class="bi bi-arrow-up-right"></i></span><span>Services <i class="bi bi-arrow-up-right"></i></span><span>Services <i class="bi bi-arrow-up-right"></i></span></div></div>
-      <div class="wrap">
-        <p class="lead-text">From custom website design and development to problem-solving and performance optimization, I ensure that each project meets your unique needs.</p>
-        <div class="stagger mirror">
-        <article class="tile tile-lav">
-          <span class="num">{ 01 }</span>
-          <div class="art"><i class="bi bi-code-slash" aria-hidden="true"></i></div>
-          <h3><a href="service-details.html?name=web-development" class="stretched-link">Web Development</a></h3>
-          <p>Building responsive, modern websites with clean, efficient code tailored to your business or personal brand.</p>
-        </article>
-        <article class="tile tile-night">
-          <span class="num">{ 02 }</span>
-          <div class="art"><i class="bi bi-cpu" aria-hidden="true"></i></div>
-          <h3><a href="service-details.html?name=deep-learning" class="stretched-link">Deep Learning Projects</a></h3>
-          <p>Developing and integrating AI-powered solutions using deep learning for data-driven decision making and automation.</p>
-        </article>
-        <article class="tile ">
-          <span class="num">{ 03 }</span>
-          <div class="art"><i class="bi bi-phone" aria-hidden="true"></i></div>
-          <h3><a href="service-details.html?name=responsive-design" class="stretched-link">Responsive Design</a></h3>
-          <p>Ensuring websites look and perform perfectly across all devices — from desktops to smartphones.</p>
-        </article>
-        <article class="tile tile-purple">
-          <span class="num">{ 04 }</span>
-          <div class="art"><i class="bi bi-bar-chart-line" aria-hidden="true"></i></div>
-          <h3><a href="service-details.html?name=performance" class="stretched-link">Performance Optimization</a></h3>
-          <p>Improving website loading speed, efficiency, and SEO to enhance user experience and search engine ranking.</p>
-        </article>
-        <article class="tile ">
-          <span class="num">{ 05 }</span>
-          <div class="art"><i class="bi bi-wrench-adjustable" aria-hidden="true"></i></div>
-          <h3><a href="service-details.html?name=support" class="stretched-link">Maintenance &amp; Support</a></h3>
-          <p>Offering ongoing technical support, bug fixes, and updates to keep your website secure and up-to-date.</p>
-        </article>
-        <article class="tile tile-lav">
-          <span class="num">{ 06 }</span>
-          <div class="art"><i class="bi bi-lightbulb" aria-hidden="true"></i></div>
-          <h3><a href="service-details.html?name=custom" class="stretched-link">Custom Solutions</a></h3>
-          <p>Creating tailored web and AI solutions to meet unique client needs, combining creativity with technology.</p>
-        </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="testimonials" class="block pt-0">
-      <h2 class="visually-hidden">Testimonials</h2>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Testimonials <i class="bi bi-arrow-up-right"></i></span><span>Testimonials <i class="bi bi-arrow-up-right"></i></span><span>Testimonials <i class="bi bi-arrow-up-right"></i></span><span>Testimonials <i class="bi bi-arrow-up-right"></i></span><span>Testimonials <i class="bi bi-arrow-up-right"></i></span><span>Testimonials <i class="bi bi-arrow-up-right"></i></span><span>Testimonials <i class="bi bi-arrow-up-right"></i></span><span>Testimonials <i class="bi bi-arrow-up-right"></i></span></div></div>
-      <div class="wrap">
-        <ul class="rows quotes">
-          <li data-aos="fade-up"><span class="num">{ 01 }</span><p>“Strong commitment leads to meaningful outcomes, achieved through careful planning and consistent effort”</p></li>
-          <li data-aos="fade-up"><span class="num">{ 02 }</span><p>“The temporary export of goods, however, involved challenges, as it required effort and resources that were difficult to manage.”</p></li>
-          <li data-aos="fade-up"><span class="num">{ 03 }</span><p>“There was no one exempt from the challenges of export, which involved hard work and significant efforts, with no clear solution.”</p></li>
-          <li data-aos="fade-up"><span class="num">{ 04 }</span><p>“There was a significant amount of pain, but no blame was placed on anyone for the many minimal exports that caused discomfort.”</p></li>
-          <li data-aos="fade-up"><span class="num">{ 05 }</span><p>“Some individuals may have been responsible for certain actions, but in the end, we all share responsibility and understanding.”</p></li>
-        </ul>
-      </div>
-    </section>
-
-  </main>
-
-  <footer id="contact" class="foot">
-    <div class="wrap">
-
-      <div class="panel request" data-aos="fade-up">
-        <h2>Contact</h2>
-        <p class="sub">Get in touch for any inquiries or to discuss potential collaborations. I am here to help and make sure your needs are met with professionalism and care.</p>
-
-        <form action="https://formsubmit.co/naha1691anlm@gmail.com" method="post" class="php-email-form" id="contact-form">
-          <input type="hidden" name="_subject" value="New message from your portfolio">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-          <div class="row gy-4">
-            <div class="col-md-6">
-              <label for="name-field">Your name</label>
-              <input type="text" name="name" id="name-field" class="form-control" required>
-            </div>
-            <div class="col-md-6">
-              <label for="email-field">Your email</label>
-              <input type="email" name="email" id="email-field" class="form-control" required>
-            </div>
-            <div class="col-12">
-              <label for="subject-field">Subject</label>
-              <input type="text" name="subject" id="subject-field" class="form-control" required>
-            </div>
-            <div class="col-12">
-              <label for="message-field">Message</label>
-              <textarea name="message" id="message-field" rows="4" class="form-control" required></textarea>
-            </div>
-            <div class="col-12">
-              <div class="loading">Sending…</div>
-              <div class="error-message" role="alert"></div>
-              <div class="sent-message" role="status">Your message has been sent. Thank you!</div>
-              <button type="submit">Send message <i class="bi bi-arrow-up-right"></i></button>
-            </div>
-          </div>
-        </form>
-      </div>
-
-      <div class="foot-info">
-        <div>
-          <div class="foot-brand"><img src="assets/img/my-profile-img-2.jpg" alt="">Noman Hussain</div>
-          <p class="tagline">Salesforce, web and<br><em>AI automation</em></p>
-          <a href="#contact" class="badge-spin" aria-label="Get in touch">
-          <svg viewBox="0 0 128 128" aria-hidden="true"><path id="ring-foot" fill="none" d="M64 14a50 50 0 1 1 0 100a50 50 0 1 1 0-100"/><text><textPath href="#ring-foot" textLength="306">Get in touch • Get in touch •</textPath></text></svg>
-          <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
-        </a>
-          <div class="socials">
-            <a href="https://github.com/Naha3" aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a href="https://www.linkedin.com/in/naha-606547289/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          </div>
-        </div>
-        <ul class="contact-list">
-          <li><small>Call me</small><a href="tel:+923170617459">0317 0617459</a></li>
-          <li><small>Email me</small><a href="mailto:naha1691anlm@gmail.com">naha1691anlm@gmail.com</a></li>
-          <li><small>Address</small><span>Lahore, Punjab, Pakistan</span></li>
-        </ul>
-      </div>
-
     </div>
-  </footer>
+  </div>
 
-  <a href="#" class="to-top" aria-label="Back to top"><i class="bi bi-arrow-up-short"></i></a>
+  <!-- Professional snapshot -->
+  <dl class="wrap snapshot">
+    <div><dt>Current role</dt><dd>Salesforce Developer, since 2024</dd></div>
+    <div><dt>Specialization</dt><dd>CRM automation and system integration</dd></div>
+    <div><dt>Location</dt><dd>Lahore, Pakistan</dd></div>
+    <div><dt>Main stack</dt><dd>Salesforce, Next.js, Angular, NestJS, FastAPI</dd></div>
+    <div><dt>Education</dt><dd>BS Information Technology, 2024</dd></div>
+  </dl>
 
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/typed.js/typed.umd.js"></script>
-  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/js/fx3d.js"></script>
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/contact.js"></script>
+  <section id="about" class="wrap block">
+    <h2>About</h2>
+    <div class="about">
+      <p>I’m a developer with a degree in Information Technology. My main work is on the Salesforce platform, and I connect it to the other systems a business runs on through APIs and automation.</p>
+      <p>I also build web applications with Next.js, Angular, NestJS and FastAPI, and bring a deep learning background to AI features that remove repetitive work.</p>
+    </div>
+  </section>
 
+  <section id="skills" class="wrap block">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill-group half lead">
+        <h3>CRM and enterprise</h3>
+        <ul class="chips"><li><img src="assets/img/stack/salesforce.svg" alt="" width="15" height="15">Salesforce</li><li>Apex</li><li>Lightning Web Components</li><li>SOQL</li></ul>
+      </div>
+      <div class="skill-group half">
+        <h3>Automation and integration</h3>
+        <ul class="chips"><li>Salesforce Flows</li><li>Triggers</li><li>Scheduled jobs</li><li>REST APIs</li><li>Third-party API integration</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Frontend</h3>
+        <ul class="chips"><li><img src="assets/img/stack/nextjs.svg" alt="" width="15" height="15">Next.js</li><li><img src="assets/img/stack/angular.svg" alt="" width="15" height="15">Angular</li><li>React</li><li>HTML</li><li>SCSS</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Backend</h3>
+        <ul class="chips"><li><img src="assets/img/stack/nestjs.svg" alt="" width="15" height="15">NestJS</li><li><img src="assets/img/stack/fastapi.svg" alt="" width="15" height="15">FastAPI</li><li>Node.js</li><li>Flask</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>AI and data</h3>
+        <ul class="chips"><li>Deep learning</li><li>CNNs</li><li>NumPy</li><li>Pandas</li></ul>
+      </div>
+      <div class="skill-group half">
+        <h3>Languages</h3>
+        <ul class="chips"><li>Apex</li><li>TypeScript</li><li>JavaScript</li><li>Python</li></ul>
+      </div>
+      <div class="skill-group half">
+        <h3>Development tools</h3>
+        <ul class="chips"><li>Git</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="wrap block">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="rail" aria-hidden="true"><i></i></div>
+
+      <article class="job current">
+        <header><h3>Salesforce Developer</h3><p class="when">2024 to present</p></header>
+        <!-- Add the company name and employment type here, for example "Company, Lahore, full-time" -->
+        <p class="where">Lahore, Punjab, Pakistan</p>
+        <p class="summary">Building on the Salesforce platform and connecting it to the systems around it.</p>
+        <ul class="duties">
+          <li>Develop custom business logic and user interfaces with Apex and Lightning Web Components.</li>
+          <li>Automate business processes with Flows, triggers and scheduled jobs.</li>
+          <li>Integrate Salesforce with external systems and AI services through REST APIs.</li>
+          <li>Maintain data models, access permissions and test coverage for reliable deployments.</li>
+        </ul>
+        <ul class="chips" aria-label="Technologies"><li>Apex</li><li>Lightning Web Components</li><li>SOQL</li><li>Flows</li><li>REST APIs</li></ul>
+      </article>
+
+      <article class="job">
+        <header><h3>Web Developer</h3><p class="when">2024 to present</p></header>
+        <!-- Add the company name and employment type here -->
+        <p class="where">Lahore, Punjab, Pakistan</p>
+        <p class="summary">Web applications from the interface to the API behind it.</p>
+        <ul class="duties">
+          <li>Build responsive, user-friendly web applications with Next.js and Angular.</li>
+          <li>Develop backend services and RESTful APIs with NestJS and FastAPI.</li>
+          <li>Work with clients to understand requirements and deliver solutions optimized for performance and accessibility.</li>
+          <li>Integrate third-party APIs, manage hosting environments and ensure cross-browser and cross-device compatibility.</li>
+        </ul>
+        <ul class="chips" aria-label="Technologies"><li>Next.js</li><li>Angular</li><li>NestJS</li><li>FastAPI</li><li>TypeScript</li></ul>
+      </article>
+
+      <article class="job">
+        <header><h3>Software Developer Intern</h3><p class="when">2023</p></header>
+        <p class="where">Codedeskstudio, Pakistan, internship</p>
+        <p class="summary">Software development internship focused on APIs for web and mobile applications.</p>
+        <ul class="duties">
+          <li>Built and integrated RESTful APIs with FastAPI.</li>
+          <li>Gained experience in backend architecture and deployment practices.</li>
+          <li>Collaborated in an agile environment.</li>
+        </ul>
+        <ul class="chips" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>REST APIs</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap block">
+    <h2>Selected projects</h2>
+    <div class="work">
+      <article class="card feature">
+        <div class="art" role="img" aria-label="An X-ray image goes through five models and comes out as COVID-19, pneumonia or normal">
+          <div class="flow" aria-hidden="true"><b>X-ray image</b><i></i><ul><li>ResNet-50</li><li>VGG16</li><li>GoogleNet</li><li>Inception-V3</li><li>Custom CNN</li></ul><i></i><b>COVID-19, pneumonia or normal</b></div>
+        </div>
+        <div class="text">
+          <h3>Chest X-ray classification</h3>
+          <p>Sorts chest X-rays into COVID-19, pneumonia or normal, with a web interface to try it.</p>
+          <a class="btn" href="#project-chest-xray" data-open="project-chest-xray">Open case study<span class="sr-only">: Chest X-ray classification</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="art" role="img" aria-label="An input image goes through a custom CNN and comes out as a class">
+          <div class="flow" aria-hidden="true"><b>Input image</b><i></i><ul><li>Custom CNN</li></ul><i></i><b>Class</b></div>
+        </div>
+        <div class="text">
+          <h3>Autism Detection System</h3>
+          <p>A CNN built from scratch for early autism detection, deployed as a web application.</p>
+          <a class="btn" href="#project-autism" data-open="project-autism">Open case study<span class="sr-only">: Autism Detection System</span></a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="art" role="img" aria-label="A scan goes through single and combined deep learning models to detect a tumor">
+          <div class="flow" aria-hidden="true"><b>Scan</b><i></i><ul><li>CNN</li><li>ResNet + VGG16</li><li>Inception + ResNet</li><li>GoogleNet + Inception</li></ul><i></i><b>Tumor</b></div>
+        </div>
+        <div class="text">
+          <h3>Brain tumor detection</h3>
+          <p>An image classification pipeline built on single and combined deep learning models.</p>
+          <a class="btn" href="#project-brain-tumor" data-open="project-brain-tumor">Open case study<span class="sr-only">: Brain tumor detection</span></a>
+        </div>
+      </article>
+    </div>
+
+    <dialog id="project-chest-xray" aria-labelledby="chest-title">
+      <h3 id="chest-title">Chest X-ray classification</h3>
+      <dl>
+        <dt>Problem</dt><dd>Tell COVID-19, pneumonia and normal cases apart from chest X-ray images.</dd>
+        <dt>Implementation</dt><dd>A deep learning classification system using ResNet-50, VGG16, GoogleNet, Inception-V3 and a custom CNN, integrated with a web interface.</dd>
+        <dt>Technologies</dt><dd>Python, Flask, HTML, CSS, JavaScript</dd>
+        <dt>Outcome</dt><dd>A web interface for trying the classifier.</dd>
+      </dl>
+      <form method="dialog"><button class="btn main">Close</button></form>
+    </dialog>
+
+    <dialog id="project-autism" aria-labelledby="autism-title">
+      <h3 id="autism-title">Autism Detection System</h3>
+      <dl>
+        <dt>Problem</dt><dd>Support the early detection of autism.</dd>
+        <dt>Implementation</dt><dd>A non-linear classification model written from scratch with a CNN.</dd>
+        <dt>Technologies</dt><dd>Python, Flask, HTML, CSS, JavaScript</dd>
+        <dt>Outcome</dt><dd>Deployed as a web application.</dd>
+      </dl>
+      <form method="dialog"><button class="btn main">Close</button></form>
+    </dialog>
+
+    <dialog id="project-brain-tumor" aria-labelledby="tumor-title">
+      <h3 id="tumor-title">Brain tumor detection</h3>
+      <dl>
+        <dt>Problem</dt><dd>Detect brain tumors in medical images.</dd>
+        <dt>Implementation</dt><dd>An image classification pipeline using a CNN, ResNet with VGG16, Inception-V3 with ResNet, and GoogleNet with Inception-V3.</dd>
+        <dt>Technologies</dt><dd>Python and deep learning</dd>
+      </dl>
+      <form method="dialog"><button class="btn main">Close</button></form>
+    </dialog>
+  </section>
+
+  <section id="education" class="wrap block">
+    <h2>Education</h2>
+    <div class="edu">
+      <div>
+        <h3>Bachelor of Information Technology</h3>
+        <p>University of Education, Vehari. Software development, web technologies and data systems.</p>
+      </div>
+      <p>2020 to 2024</p>
+    </div>
+    <!-- Certifications: add a heading and list here when there are certificates to show. -->
+  </section>
+
+  <section id="contact" class="wrap block">
+    <h2>Get in touch</h2>
+    <p class="contact-lead">Three short steps. No long form.</p>
+
+    <noscript><p class="direct">Email <a href="mailto:naha1691anlm@gmail.com">naha1691anlm@gmail.com</a> to get in touch.</p></noscript>
+
+    <div class="journey" data-journey>
+      <div class="meter" aria-hidden="true"><i></i></div>
+
+      <form novalidate>
+        <p data-count aria-live="polite">Step 1 of 3</p>
+
+        <fieldset data-step="1">
+          <legend>What would you like to discuss?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="purpose" value="Recruitment / Job Opportunity"><span>Recruitment / Job Opportunity</span></label>
+            <label class="opt"><input type="radio" name="purpose" value="Freelance Project"><span>Freelance Project</span></label>
+            <label class="opt"><input type="radio" name="purpose" value="Technical Collaboration"><span>Technical Collaboration</span></label>
+            <label class="opt"><input type="radio" name="purpose" value="Something Else"><span>Something Else</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend>Tell me a little more.</legend>
+          <div class="opts" data-context></div>
+          <label class="field">Anything to add (optional)<textarea name="note" rows="3" maxlength="1000"></textarea></label>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend>Where can I reach you?</legend>
+          <label class="field">Email address or phone number<input name="reach" autocomplete="email" maxlength="120" aria-describedby="journey-error"></label>
+          <div class="two">
+            <label class="field">Your name (optional)<input name="who" autocomplete="name" maxlength="80"></label>
+            <label class="field">Company (optional)<input name="company" autocomplete="organization" maxlength="80"></label>
+          </div>
+        </fieldset>
+
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p data-error id="journey-error" role="alert"></p>
+        <div class="controls">
+          <button type="button" class="btn" data-back disabled>Back</button>
+          <button type="submit" class="btn main" data-next>Continue</button>
+        </div>
+      </form>
+
+      <div class="done" data-done hidden tabindex="-1">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M19 33l9 9 18-19"/></svg>
+        <h3>Thank you for reaching out.</h3>
+        <p>Your request has been received. I’ll get back to you shortly.</p>
+        <button type="button" class="btn" data-restart>Send another request</button>
+      </div>
+    </div>
+
+    <p class="direct">Prefer to write directly? <a href="mailto:naha1691anlm@gmail.com">naha1691anlm@gmail.com</a> or <a href="tel:+923170617459">0317 0617459</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Noman Hussain, Lahore, Pakistan</span>
+    <a href="https://github.com/Naha3" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/naha-606547289/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/portfolio.js"></script>
+<script src="assets/js/contact-journey.js"></script>
 </body>
-
 </html>
