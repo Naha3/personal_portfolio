@@ -1,16 +1,17 @@
 # Noman Hussain portfolio
 
-A static site: HTML, CSS and JavaScript with no build step and no dependencies to install.
+HTML, CSS and JavaScript with no build step. One server function (`api/contact.js`) sends the contact requests by SMTP.
 
 ## Run it locally
 
-Open `index.html` with VS Code Live Server, or from this folder run:
+Needs Node.js 22 or newer.
 
 ```
-python -m http.server 8000
+npm install
+npm start
 ```
 
-Then visit http://localhost:8000.
+Then visit http://localhost:3000. This also runs the contact function, using the values in `.env`. VS Code Live Server shows the pages but cannot send mail.
 
 ## Files
 
@@ -18,22 +19,31 @@ Then visit http://localhost:8000.
 |---|---|
 | `index.html` | All page content, including the project case studies |
 | `assets/css/portfolio.css` | Colours, type, components and responsive rules |
-| `assets/js/config.js` | CV path, contact endpoint and contact email |
+| `assets/js/config.js` | CV path, contact endpoint and contact email (public) |
+| `api/contact.js` | Validates a contact request and emails it |
+| `.env` | Your mail settings (not in Git; `.env.example` is the blank copy) |
+| `scripts/dev.mjs` | Local test server |
 | `assets/js/portfolio.js` | Navigation, animation, hero map, case studies, CV buttons |
 | `assets/js/contact-journey.js` | The three-step contact flow |
 | `assets/img/` | Icon, social preview image and stack logos |
 
 ## Setup
 
-### Contact requests
+### Email (SMTP)
 
-Requests are emailed through [FormSubmit](https://formsubmit.co). There are no environment variables; the settings are in `assets/js/config.js`, which is public.
+Fill in `.env`:
 
-1. Deploy the site (FormSubmit does not accept pages opened straight from disk).
-2. Send one test request. FormSubmit emails an activation link to `contactEmail`.
-3. Click the link, then send a second test and check that it arrives.
+| Name | Value |
+|---|---|
+| `SMTP_HOST` | `smtp.gmail.com` |
+| `SMTP_PORT` | `465` |
+| `SMTP_USER` | Your Gmail address |
+| `SMTP_PASS` | A Google App Password, without spaces |
+| `CONTACT_TO` | Where requests arrive; empty means `SMTP_USER` |
 
-To use another service, point `contactEndpoint` at a URL that accepts a form `POST` and answers with JSON `{"success": "true"}`.
+To create an App Password, turn on 2-Step Verification in your Google Account, then search the account settings for "App passwords". Never commit `.env` or paste the password into a file that is in Git.
+
+Run `npm start`, send a request from the page and check your inbox. If it fails, the terminal shows why; code `EAUTH` means the address or App Password is wrong.
 
 ### CV
 
@@ -44,7 +54,13 @@ The buttons then change from "Request CV" to "Download CV".
 
 ## Deploy
 
-Upload the folder to any static host. For GitHub Pages: repository **Settings > Pages > Deploy from a branch > main, / (root)**.
+The email function needs a host that runs server code. On Vercel:
+
+1. Import the GitHub repository at https://vercel.com/new and keep the framework preset as **Other**.
+2. Under **Settings > Environment Variables**, add the five names from `.env` with your values.
+3. Deploy (redeploy if you add the variables afterwards), then send a test request.
+
+GitHub Pages can show the site but cannot send the contact requests.
 
 Once you know the address, edit the `<head>` of `index.html`:
 
