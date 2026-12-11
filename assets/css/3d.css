@@ -1,0 +1,560 @@
+/*--------------------------------------------------------------
+# 3D layer: dark "glass" theme over a fixed WebGL canvas
+# (loaded after main.css, overrides its CSS variables)
+--------------------------------------------------------------*/
+:root {
+  --background-color: #050a14;
+  --default-color: #b4c0d4;
+  --heading-color: #ffffff;
+  --accent-color: #27b6ff;
+  --surface-color: rgba(255, 255, 255, 0.05);
+  --contrast-color: #04101c;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glow: rgba(39, 182, 255, 0.35);
+  --accent-2: #8b6bff;
+  scroll-behavior: smooth;
+}
+
+.light-background {
+  --background-color: #08101f;
+  --surface-color: rgba(255, 255, 255, 0.05);
+}
+
+body {
+  background: radial-gradient(1200px 700px at 70% 10%, #0b1a33 0%, #050a14 60%) fixed;
+}
+
+/* the canvas sits behind everything */
+#bg3d {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+.scene3d-static #bg3d {
+  opacity: 0.6;
+}
+
+main.main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* sections become translucent so the 3D scene shows through */
+section,
+.section {
+  background-color: color-mix(in srgb, var(--background-color), transparent 48%);
+}
+
+.light-background {
+  background-color: color-mix(in srgb, var(--background-color), transparent 38%);
+}
+
+.footer {
+  background-color: color-mix(in srgb, #08101f, transparent 20%);
+}
+
+.no-webgl section,
+.no-webgl .section {
+  background-color: var(--background-color);
+}
+
+/* sidebar: slightly glassy */
+.header {
+  background-color: rgba(4, 11, 20, 0.92);
+}
+
+@media (min-width: 1200px) {
+  .header {
+    backdrop-filter: blur(10px);
+  }
+}
+
+/*--------------------------------------------------------------
+# Hero
+--------------------------------------------------------------*/
+.hero.dark-background {
+  background: transparent;
+}
+
+.hero:before {
+  display: none;
+}
+
+.hero .container {
+  text-align: center;
+}
+
+@media (min-width: 992px) {
+  .hero .container {
+    text-align: left;
+  }
+
+  .hero .hero-copy {
+    max-width: 52%;
+  }
+}
+
+.hero .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--nav-font);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin: 0 0 14px;
+}
+
+.hero .hero-eyebrow:before {
+  content: "";
+  width: 34px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
+}
+
+.hero h2 {
+  line-height: 1.05;
+  background: linear-gradient(100deg, #ffffff 20%, #9fe0ff 60%, #b9a6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 24px rgba(39, 182, 255, 0.25));
+}
+
+.hero p {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+.hero .hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+@media (max-width: 991px) {
+  .hero .hero-cta {
+    justify-content: center;
+  }
+}
+
+.hero .hero-cta a {
+  font-family: var(--nav-font);
+  font-size: 15px;
+  font-weight: 500;
+  padding: 12px 28px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.hero .hero-cta .btn-primary-3d {
+  color: #04101c;
+  background: linear-gradient(100deg, var(--accent-color), #7fd8ff);
+  box-shadow: 0 8px 30px var(--glow);
+}
+
+.hero .hero-cta .btn-primary-3d:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(39, 182, 255, 0.55);
+}
+
+.hero .hero-cta .btn-ghost-3d {
+  color: #fff;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
+}
+
+.hero .hero-cta .btn-ghost-3d:hover {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  transform: translateY(-3px);
+}
+
+.hero .scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 3;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+}
+
+.hero .scroll-cue:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accent-color);
+  animation: scroll-cue 1.8s ease-in-out infinite;
+}
+
+@keyframes scroll-cue {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+
+.hero p .typed-icon {
+  position: static;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 10px;
+  vertical-align: -0.12em;
+}
+
+/*--------------------------------------------------------------
+# Detail pages
+--------------------------------------------------------------*/
+.page-title.dark-background {
+  background: rgba(5, 10, 20, 0.7);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.portfolio-details .portfolio-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+}
+
+.portfolio-details .portfolio-description {
+  padding: 24px 30px;
+  margin-top: 24px;
+}
+
+.skill-page .skill-card {
+  padding: 28px 30px;
+  margin-bottom: 24px;
+}
+
+.skill-page h2 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.skill-page h3 {
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.skill-page .skill-kind {
+  color: var(--accent-color);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.skill-page .skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-page .skill-chips a {
+  display: block;
+  font-size: 13px;
+  padding: 5px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+}
+
+.skill-page .skill-chips a:hover {
+  border-color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Section titles
+--------------------------------------------------------------*/
+.section-title h2:after {
+  background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
+  width: 64px;
+}
+
+/*--------------------------------------------------------------
+# Glass cards + 3D tilt
+--------------------------------------------------------------*/
+[data-tilt] {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.stats .stats-item,
+.services .service-item,
+.resume .resume-item,
+.stack-item,
+.portfolio-details .portfolio-info,
+.portfolio-details .portfolio-description,
+.service-details .services-list,
+.skill-page .skill-card,
+.contact .info-wrap,
+.contact .php-email-form {
+  background: var(--surface-color);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.stats .stats-item {
+  height: 100%;
+}
+
+.services .service-item {
+  padding: 28px;
+  height: 100%;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.services .service-item:hover,
+.stats .stats-item:hover {
+  border-color: rgba(39, 182, 255, 0.5);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(39, 182, 255, 0.12);
+}
+
+.services .service-item .icon {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+  border-color: transparent;
+  box-shadow: 0 6px 22px var(--glow);
+}
+
+.services .service-item:hover .icon {
+  background: var(--surface-color);
+  border-color: var(--accent-color);
+}
+
+.services .service-item .icon i {
+  color: #fff;
+}
+
+/* moving glare that follows the pointer */
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.13), transparent 45%);
+  z-index: 5;
+}
+
+[data-tilt].is-tilting::after {
+  opacity: 1;
+}
+
+.portfolio .portfolio-content {
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+}
+
+.portfolio .portfolio-content .portfolio-info {
+  background: linear-gradient(180deg, rgba(5, 10, 20, 0.35), rgba(5, 10, 20, 0.85));
+}
+
+.portfolio .portfolio-filters li {
+  color: var(--default-color);
+}
+
+.portfolio .portfolio-filters li:hover,
+.portfolio .portfolio-filters li.filter-active {
+  color: var(--accent-color);
+}
+
+/*--------------------------------------------------------------
+# Skills: 3D sphere
+--------------------------------------------------------------*/
+.skills .skill-sphere {
+  position: relative;
+  max-width: 880px;
+  margin: 0 auto 30px;
+}
+
+.skills .skill-sphere canvas {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.skills .skill-sphere .hint {
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: color-mix(in srgb, var(--default-color), transparent 35%);
+  margin: 0;
+}
+
+.skills .stack-item {
+  position: relative;
+  height: 100%;
+  padding: 28px 24px;
+  text-align: center;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.skills .stack-item:hover {
+  border-color: rgba(39, 182, 255, 0.5);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), 0 0 40px rgba(39, 182, 255, 0.12);
+}
+
+.skills .stack-item > img,
+.skills .stack-item > i {
+  display: block;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+}
+
+.skills .stack-item > i {
+  font-size: 44px;
+  line-height: 48px;
+  color: var(--accent-color);
+}
+
+.skills .stack-item h3 a {
+  color: var(--heading-color);
+}
+
+.skills .stack-item h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.skills .stack-item ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skills .stack-item li {
+  font-size: 13px;
+  padding: 4px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+}
+
+/*--------------------------------------------------------------
+# Resume / contact / form
+--------------------------------------------------------------*/
+.resume .resume-item {
+  padding: 22px 24px 8px;
+  margin-bottom: 20px;
+  border-left: 2px solid var(--accent-color);
+}
+
+.resume .resume-item:last-child {
+  padding-bottom: 8px;
+}
+
+.resume .resume-title {
+  color: var(--heading-color);
+}
+
+.resume .resume-item h5 {
+  background: rgba(39, 182, 255, 0.14);
+  color: var(--accent-color);
+}
+
+.resume .resume-item:before {
+  display: none;
+}
+
+.contact .info-wrap {
+  padding: 30px;
+  box-shadow: none;
+}
+
+.contact .php-email-form {
+  box-shadow: none;
+  padding: 30px;
+}
+
+.contact .php-email-form input[type=text],
+.contact .php-email-form input[type=email],
+.contact .php-email-form textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  border-radius: 10px;
+}
+
+.contact .php-email-form input:focus,
+.contact .php-email-form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(39, 182, 255, 0.18);
+}
+
+.contact .php-email-form button[type=submit] {
+  color: #04101c;
+  background: linear-gradient(100deg, var(--accent-color), #7fd8ff);
+  border-radius: 50px;
+  box-shadow: 0 8px 30px var(--glow);
+}
+
+.testimonials .testimonial-item {
+  background: var(--surface-color);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+.scroll-top {
+  background: linear-gradient(135deg, var(--accent-color), var(--accent-2));
+}
+
+/* keep the heavier effects off small screens */
+@media (max-width: 767px) {
+  .stats .stats-item,
+  .services .service-item,
+  .resume .resume-item,
+  .stack-item,
+  .portfolio-details .portfolio-info,
+  .portfolio-details .portfolio-description,
+  .service-details .services-list,
+  .skill-page .skill-card,
+  .contact .info-wrap,
+  .contact .php-email-form {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  section,
+  .section {
+    background-color: color-mix(in srgb, var(--background-color), transparent 30%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero .scroll-cue:after {
+    animation: none;
+  }
+}

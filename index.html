@@ -9,7 +9,7 @@
   <meta content="" name="keywords">
 
   <!-- Favicons -->
-  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/favicon.webp" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
@@ -26,9 +26,14 @@
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
+  <!-- 3D layer (dark glass theme + WebGL canvas styles) -->
+  <link href="assets/css/3d.css" rel="stylesheet">
 </head>
 
 <body class="index-page">
+
+  <!-- Fixed WebGL background (see assets/js/scene3d.js) -->
+  <canvas id="bg3d" aria-hidden="true"></canvas>
 
   <header id="header" class="header dark-background d-flex flex-column">
     <i class="header-toggle d-xl-none bi bi-list"></i>
@@ -86,12 +91,18 @@
     <!-- Hero Section -->
     <section id="hero" class="hero section dark-background">
 
-      <img src="https://images.pexels.com/photos/1229861/pexels-photo-1229861.jpeg" alt="" data-aos="fade-in" class="">
-
       <div class="container" data-aos="fade-up" data-aos-delay="100">
-        <h2>Noman Hussain</h2>
-        <p>I'm <span class="typed" data-typed-items="Software Developer, Machine Learning Engineer">Software Engineer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Welcome to my portfolio</p>
+          <h2>Noman Hussain</h2>
+          <p>I'm <span class="typed" data-typed-items="<img class='typed-icon' src='assets/img/stack/salesforce.svg' alt=''>Salesforce Developer, <img class='typed-icon' src='assets/img/stack/nextjs.svg' alt=''>Next.js Developer, <img class='typed-icon' src='assets/img/stack/nestjs.svg' alt=''>NestJS Developer, <img class='typed-icon' src='assets/img/stack/fastapi.svg' alt=''>FastAPI Developer, <img class='typed-icon' src='assets/img/stack/angular.svg' alt=''>Angular Developer">Salesforce Developer</span></p>
+          <div class="hero-cta">
+            <a href="#portfolio" class="btn-primary-3d">View my work</a>
+            <a href="#contact" class="btn-ghost-3d">Get in touch</a>
+          </div>
+        </div>
       </div>
+      <span class="scroll-cue" aria-hidden="true"></span>
 
     </section><!-- /Hero Section -->
 
@@ -106,33 +117,15 @@
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row gy-4 justify-content-center">
+        <div class="row gy-4 justify-content-center align-items-center">
           <div class="col-lg-4">
             <img src="assets/img/my-profile-img.jpg" class="img-fluid" alt="">
           </div>
           <div class="col-lg-8 content">
-            <h2>Web Developer.</h2>
+            <h2>Salesforce Developer &amp; AI Automation Engineer.</h2>
             <p class="fst-italic py-3">
-            I’m a passionate and detail-oriented Web Developer with a Bachelor's degree in Information Technology and over 1 year of experience building responsive, user-friendly websites and web applications. I specialize in turning ideas into clean, functional, and visually appealing digital solutions, with a strong focus on both design and performance. I approach every project with precision, consistency, and a problem-solving mindset, always striving to deliver high-quality results that work seamlessly across all platforms. Continuously learning and adapting to new technologies, I’m committed to staying at the forefront of the ever-evolving web development landscape.
+              I’m a Salesforce Developer and AI engineer with a Bachelor's degree in Information Technology. I build on the Salesforce platform with Apex, Lightning Web Components and Flows, and connect it to the rest of a business through APIs and automation. Alongside that, I develop web applications with Next.js, Angular, NestJS and FastAPI, and use my deep learning background to build AI features that take repetitive work off people's plates.
             </p>
-            <div class="row">
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>18 October 2001</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>www.example.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>0317 0617459</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Pakistan Punjab, Vehari</span></li>
-                </ul>
-              </div>
-              <div class="col-lg-6">
-                <ul>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>23</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Bachelor's</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>naha1691anlm@gmail.com</span></li>
-                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>Available</span></li>
-                </ul>
-              </div>
-            </div>
             <p class="py-3">
               I believe in delivering quality through dedication and thoughtful execution. I take pride in tackling challenges, solving complex problems, and building digital experiences that are both efficient and impactful. With a strong sense of responsibility and a commitment to continuous growth, I strive to exceed expectations and bring value to every project I take on.
             </p>
@@ -151,7 +144,7 @@
         <div class="row gy-4">
 
           <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
+            <div class="stats-item" data-tilt>
               <i class="bi bi-emoji-smile"></i>
               <span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1" class="purecounter"></span>
               <p><strong>Happy Clients</strong> <span>achieving satisfaction every time</span></p>
@@ -159,7 +152,7 @@
           </div><!-- End Stats Item -->
 
           <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
+            <div class="stats-item" data-tilt>
               <i class="bi bi-journal-richtext"></i>
               <span data-purecounter-start="0" data-purecounter-end="5" data-purecounter-duration="1" class="purecounter"></span>
               <p><strong>Projects</strong> <span>bringing ideas to life with creativity and precision</span></p>
@@ -167,7 +160,7 @@
           </div><!-- End Stats Item -->
 
           <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
+            <div class="stats-item" data-tilt>
               <i class="bi bi-headset"></i>
               <span data-purecounter-start="0" data-purecounter-end="1453" data-purecounter-duration="1" class="purecounter"></span>
               <p><strong>Hours Of Support</strong> <span>providing reliable support around the clock</span></p>
@@ -175,7 +168,7 @@
           </div><!-- End Stats Item -->
 
           <div class="col-lg-3 col-md-6">
-            <div class="stats-item">
+            <div class="stats-item" data-tilt>
               <i class="bi bi-people"></i>
               <span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1" class="purecounter"></span>
               <p><strong>Hard Workers</strong> <span>dedicated to delivering results through effort and passion</span></p>
@@ -194,61 +187,59 @@
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Skills</h2>
-        <p>With a strong foundation in web development, I am proficient in a variety of technologies and frameworks, ensuring high-quality, efficient, and scalable solutions.</p>
+        <p>The stacks I work with: Salesforce on the platform side, Next.js and Angular on the front end, NestJS and FastAPI on the back end, with AI and automation across all of them.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <div class="row skills-content skills-animation">
+        <div class="skill-sphere">
+          <canvas id="skillSphere" role="img" aria-label="Interactive 3D sphere of my stack: Salesforce, Apex, Next.js, Angular, NestJS, FastAPI, AI automation and more"></canvas>
+          <p class="hint">Drag to spin the sphere, click a word to open it</p>
+        </div>
 
-          <div class="col-lg-6">
+        <div class="row gy-4">
 
-            <div class="progress">
-              <span class="skill"><span>HTML</span> <i class="val">100%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>CSS & Scss</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>JavaScript</span> <i class="val">75%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
+          <div class="col-lg-4 col-md-6">
+            <div class="stack-item" data-tilt>
+              <img src="assets/img/stack/salesforce.svg" alt="" width="48" height="48">
+              <h3><a href="skill.html?name=salesforce" class="stretched-link">Salesforce</a></h3>
+              <ul><li>Apex</li><li>Lightning Web Components</li><li>SOQL</li><li>Flows</li><li>Integrations</li></ul>
+            </div>
           </div>
-
-          <div class="col-lg-6">
-
-            <div class="progress">
-              <span class="skill"><span>Type Script </span> <i class="val">80%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>Python</span> <i class="val">90%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
-            <div class="progress">
-              <span class="skill"><span>NumPy & Pandas</span> <i class="val">55%</i></span>
-              <div class="progress-bar-wrap">
-                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
-              </div>
-            </div><!-- End Skills Item -->
-
+          <div class="col-lg-4 col-md-6">
+            <div class="stack-item" data-tilt>
+              <img src="assets/img/stack/nextjs.svg" alt="" width="48" height="48">
+              <h3><a href="skill.html?name=next-js" class="stretched-link">Next.js</a></h3>
+              <ul><li>React</li><li>TypeScript</li><li>Server rendering</li><li>Responsive UI</li></ul>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="stack-item" data-tilt>
+              <img src="assets/img/stack/angular.svg" alt="" width="48" height="48">
+              <h3><a href="skill.html?name=angular" class="stretched-link">Angular</a></h3>
+              <ul><li>TypeScript</li><li>RxJS</li><li>SCSS</li><li>Components</li></ul>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="stack-item" data-tilt>
+              <img src="assets/img/stack/nestjs.svg" alt="" width="48" height="48">
+              <h3><a href="skill.html?name=nestjs" class="stretched-link">NestJS</a></h3>
+              <ul><li>Node.js</li><li>TypeScript</li><li>REST APIs</li><li>Authentication</li></ul>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="stack-item" data-tilt>
+              <img src="assets/img/stack/fastapi.svg" alt="" width="48" height="48">
+              <h3><a href="skill.html?name=fastapi" class="stretched-link">FastAPI</a></h3>
+              <ul><li>Python</li><li>REST APIs</li><li>Authentication</li><li>Databases</li></ul>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6">
+            <div class="stack-item" data-tilt>
+              <i class="bi bi-robot" aria-hidden="true"></i>
+              <h3><a href="skill.html?name=ai-automation" class="stretched-link">AI &amp; Automation</a></h3>
+              <ul><li>Deep learning</li><li>CNN models</li><li>Workflow automation</li></ul>
+            </div>
           </div>
 
         </div>
@@ -271,13 +262,13 @@
         <div class="row">
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <h3 class="resume-title">Sumary</h3>
+            <h3 class="resume-title">Summary</h3>
 
             <div class="resume-item pb-0">
               <h4>Noman Hussain</h4>
-              <p><em>Innovative and deadline-driven Web Developer with 1 years of experience building and maintaining user-focused websites and web applications, from initial concept to fully deployed, responsive solutions.</em></p>
+              <p><em>Salesforce Developer and AI automation engineer who builds on the Salesforce platform and delivers web applications from initial concept to fully deployed solution.</em></p>
               <ul>
-                <li>Pakistan Punjab, Vehari</li>
+                <li>Lahore, Punjab, Pakistan</li>
                 <li>0317 0617459</li>
                 <li>naha1691anlm@gmail.com</li>
               </ul>
@@ -311,16 +302,26 @@
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <h3 class="resume-title">Professional Experience</h3>
             <div class="resume-item">
+              <h4>Salesforce Developer</h4>
+              <h5>2024 - Present</h5>
+              <p><em>Lahore, Punjab, Pakistan</em></p>
+              <ul>
+                <li>Develop custom business logic and user interfaces with Apex and Lightning Web Components.</li>
+                <li>Automate business processes with Flows, triggers and scheduled jobs.</li>
+                <li>Integrate Salesforce with external systems and AI services through REST APIs.</li>
+                <li>Maintain data models, access permissions and test coverage for reliable deployments.</li>
+              </ul>
+            </div><!-- Edn Resume Item -->
+
+            <div class="resume-item">
               <h4>Web Developer</h4>
               <h5>2024 - Present</h5>
-              <p><em>Vehari, Punjab, Pakistan</em></p>
+              <p><em>Lahore, Punjab, Pakistan</em></p>
               <ul>
-              <li>Design and develop responsive and user-friendly websites using modern front-end technologies like HTML, CSS, JavaScript, and Angular.</li>
-              <li>Develop robust backend services and RESTful APIs using FastAPI and NestJS to support scalable web applications.</li>
-              <li>Collaborate with clients to understand requirements and deliver custom web solutions optimized for performance and accessibility.</li>
-              <li>Integrate third-party APIs, manage hosting environments, and ensure cross-browser and cross-device compatibility.</li>
-              <li>Maintain project timelines and deliverables while ensuring high code quality, security, and consistent UI/UX design standards.</li>
-              </ul>
+                <li>Build responsive, user-friendly web applications with Next.js and Angular.</li>
+                <li>Develop backend services and RESTful APIs with NestJS and FastAPI.</li>
+                <li>Collaborate with clients to understand requirements and deliver custom solutions optimized for performance and accessibility.</li>
+                <li>Integrate third-party APIs, manage hosting environments, and ensure cross-browser and cross-device compatibility.</li>
               </ul>
             </div><!-- Edn Resume Item -->
 
@@ -333,10 +334,6 @@
               <li><strong>Autism Detection System (ATS):</strong> Built a non-linear classification model from scratch using CNN for early autism detection. Deployed the system as a web application using Flask, HTML, CSS, and JavaScript.</li>
               
               <li><strong>Brain Tumor Detection:</strong> Created an advanced image classification pipeline using deep learning models (CNN, ResNet+VGG16, Inception-V3+ResNet, and GoogleNet+Inception-V3) to detect brain tumors from medical images.</li>
-              
-              <li><strong>iOS App Backend – WeBeat:</strong> Developed the backend of the iOS application "WeBeat" using FastAPI, handling API endpoints, authentication, and database interactions. (at Codedeskstudio)</li>
-              
-              <li><strong>Bezmeet Web Project:</strong> Designed and developed the backend infrastructure for the Bezmeet platform, ensuring secure and scalable API integration.</li>
             </ul>
           </div>
 
@@ -372,43 +369,43 @@
             <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                    <div class="portfolio-content h-14">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg" class="img-fluid" alt="Chest X-ray Classification">
                         <div class="portfolio-info">
                             <h4>Chest X-ray Classification</h4>
                             <p>Deep learning-based image classification system for COVID-19 detection</p>
                             <a href="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg" title="Chest X-ray Classification" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                            <a href="portfolio-details.html?project=chest-xray" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
                         </div>
                     </div>
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825578/pexels-photo-3825578.jpeg" class="img-fluid" alt="Autism Detection System">
                         <div class="portfolio-info">
                             <h4>Autism Detection System</h4>
                             <p>CNN-based early autism detection system</p>
                             <a href="https://images.pexels.com/photos/3825578/pexels-photo-3825578.jpeg" title="Autism Detection System" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                            <a href="portfolio-details.html?project=autism" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
                         </div>
                     </div>
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825567/pexels-photo-3825567.jpeg" class="img-fluid" alt="Brain Tumor Detection">
                         <div class="portfolio-info">
                             <h4>Brain Tumor Detection</h4>
                             <p>Advanced image classification for brain tumor detection</p>
                             <a href="https://images.pexels.com/photos/3825567/pexels-photo-3825567.jpeg" title="Brain Tumor Detection" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
-                            <a href="portfolio-details.html" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                            <a href="portfolio-details.html?project=brain-tumor" title="More Details" class="details-link"><i class="bi bi-link-45deg"></i></a>
                         </div>
                     </div>
                 </div>
 <!--     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg" class="img-fluid" alt="Product 1">
                         <div class="portfolio-info">
                             <h4>Product 1</h4>
@@ -420,7 +417,7 @@
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825578/pexels-photo-3825578.jpeg" class="img-fluid" alt="Branding 1">
                         <div class="portfolio-info">
                             <h4>Branding 1</h4>
@@ -432,7 +429,7 @@
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825567/pexels-photo-3825567.jpeg" class="img-fluid" alt="Books 1">
                         <div class="portfolio-info">
                             <h4>Books 1</h4>
@@ -444,7 +441,7 @@
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg" class="img-fluid" alt="Product 2">
                         <div class="portfolio-info">
                             <h4>Product 2</h4>
@@ -456,7 +453,7 @@
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825578/pexels-photo-3825578.jpeg" class="img-fluid" alt="Branding 2">
                         <div class="portfolio-info">
                             <h4>Branding 2</h4>
@@ -468,7 +465,7 @@
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825567/pexels-photo-3825567.jpeg" class="img-fluid" alt="Books 2">
                         <div class="portfolio-info">
                             <h4>Books 2</h4>
@@ -480,7 +477,7 @@
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825586/pexels-photo-3825586.jpeg" class="img-fluid" alt="Product 3">
                         <div class="portfolio-info">
                             <h4>Product 3</h4>
@@ -492,7 +489,7 @@
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825578/pexels-photo-3825578.jpeg" class="img-fluid" alt="Branding 3">
                         <div class="portfolio-info">
                             <h4>Branding 3</h4>
@@ -504,7 +501,7 @@
                 </div>
     
                 <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
-                    <div class="portfolio-content h-100">
+                    <div class="portfolio-content h-100" data-tilt>
                         <img src="https://images.pexels.com/photos/3825567/pexels-photo-3825567.jpeg" class="img-fluid" alt="Books 3">
                         <div class="portfolio-info">
                             <h4>Books 3</h4>
@@ -534,52 +531,64 @@
       <div class="container">
   <div class="row gy-4">
 
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+      <div class="service-item d-flex" data-tilt>
       <div class="icon flex-shrink-0"><i class="bi bi-code-slash"></i></div>
       <div>
         <h4 class="title"><a href="service-details.html" class="stretched-link">Web Development</a></h4>
         <p class="description">Building responsive, modern websites with clean, efficient code tailored to your business or personal brand.</p>
       </div>
+    </div>
     </div><!-- End Service Item -->
 
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+      <div class="service-item d-flex" data-tilt>
       <div class="icon flex-shrink-0"><i class="bi bi-cpu"></i></div>
       <div>
         <h4 class="title"><a href="service-details.html" class="stretched-link">Deep Learning Projects</a></h4>
         <p class="description">Developing and integrating AI-powered solutions using deep learning for data-driven decision making and automation.</p>
       </div>
+    </div>
     </div><!-- End Service Item -->
 
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+      <div class="service-item d-flex" data-tilt>
       <div class="icon flex-shrink-0"><i class="bi bi-phone"></i></div>
       <div>
         <h4 class="title"><a href="service-details.html" class="stretched-link">Responsive Design</a></h4>
         <p class="description">Ensuring websites look and perform perfectly across all devices — from desktops to smartphones.</p>
       </div>
+    </div>
     </div><!-- End Service Item -->
 
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+      <div class="service-item d-flex" data-tilt>
       <div class="icon flex-shrink-0"><i class="bi bi-bar-chart-line"></i></div>
       <div>
         <h4 class="title"><a href="service-details.html" class="stretched-link">Performance Optimization</a></h4>
         <p class="description">Improving website loading speed, efficiency, and SEO to enhance user experience and search engine ranking.</p>
       </div>
+    </div>
     </div><!-- End Service Item -->
 
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="500">
+      <div class="service-item d-flex" data-tilt>
       <div class="icon flex-shrink-0"><i class="bi bi-wrench-adjustable"></i></div>
       <div>
         <h4 class="title"><a href="service-details.html" class="stretched-link">Maintenance & Support</a></h4>
         <p class="description">Offering ongoing technical support, bug fixes, and updates to keep your website secure and up-to-date.</p>
       </div>
+    </div>
     </div><!-- End Service Item -->
 
-    <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
+    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="600">
+      <div class="service-item d-flex" data-tilt>
       <div class="icon flex-shrink-0"><i class="bi bi-lightbulb"></i></div>
       <div>
         <h4 class="title"><a href="service-details.html" class="stretched-link">Custom Solutions</a></h4>
         <p class="description">Creating tailored web and AI solutions to meet unique client needs, combining creativity with technology.</p>
       </div>
+    </div>
     </div><!-- End Service Item -->
 
   </div>
@@ -721,7 +730,7 @@
                 <i class="bi bi-geo-alt flex-shrink-0"></i>
                 <div>
                   <h3>Address</h3>
-                  <p>Pakistan Punjab, Vehari</p>
+                  <p>Lahore, Punjab, Pakistan</p>
                 </div>
               </div><!-- End Info Item -->
 
@@ -746,8 +755,12 @@
           </div>
 
           <div class="col-lg-7">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+            <form action="https://formsubmit.co/naha1691anlm@gmail.com" method="post" class="php-email-form" id="contact-form" data-aos="fade-up" data-aos-delay="200">
               <div class="row gy-4">
+
+                <input type="hidden" name="_subject" value="New message from your portfolio">
+                <input type="hidden" name="_template" value="table">
+                <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                 <div class="col-md-6">
                   <label for="name-field" class="pb-2">Your Name</label>
@@ -771,8 +784,8 @@
 
                 <div class="col-md-12 text-center">
                   <div class="loading">Loading</div>
-                  <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                  <div class="error-message" role="alert"></div>
+                  <div class="sent-message" role="status">Your message has been sent. Thank you!</div>
 
                   <button type="submit">Send Message</button>
                 </div>
@@ -793,7 +806,7 @@
 
     <div class="container">
       <div class="copyright text-center ">
-        <p>© <span>Copyright 2025</span> <strong class="px-1 sitename">Noman Hussain.</strong> <span>All Rights Reserved</span></p>
+        <!-- <p>© <span>Copyright 2025</span> <strong class="px-1 sitename">Noman Hussain.</strong> <span>All Rights Reserved</span></p> -->
       </div>
       <div class="credits">
         <!-- All the links in the footer should remain intact. -->
@@ -814,7 +827,6 @@
 
   <!-- Vendor JS Files -->
   <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
   <script src="assets/vendor/aos/aos.js"></script>
   <script src="assets/vendor/typed.js/typed.umd.js"></script>
   <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
@@ -823,9 +835,13 @@
   <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
   <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/vendor/three/three.min.js"></script>
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/scene3d.js"></script>
+  <script src="assets/js/fx3d.js"></script>
+  <script src="assets/js/contact.js"></script>
 
 </body>
 
