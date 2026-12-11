@@ -54,11 +54,28 @@ The buttons then change from "Request CV" to "Download CV".
 
 ## Deploy
 
-The email function needs a host that runs server code. On Vercel:
+The email function needs a host that runs server code.
+
+### Vercel
 
 1. Import the GitHub repository at https://vercel.com/new and keep the framework preset as **Other**.
 2. Under **Settings > Environment Variables**, add the five names from `.env` with your values.
 3. Deploy (redeploy if you add the variables afterwards), then send a test request.
+
+This uses `api/contact.js`, Vercel's own function format.
+
+### Netlify
+
+Netlify doesn't run `api/contact.js` as-is (it isn't Netlify's function format, and
+nothing tells Netlify to treat it as a function - it 404s as a plain path).
+Instead, `netlify/functions/contact.mjs` is the same logic adapted to Netlify's
+function shape, and `netlify.toml` rewrites `/api/contact` to it so the front end
+doesn't need to change.
+
+1. Import the GitHub repository as a new Netlify site (no special build command needed).
+2. Under **Site configuration > Environment variables**, add the same five names from `.env` with your values.
+3. Deploy (redeploy if you add the variables afterwards), then send a test request.
+4. If it still fails, check **Functions** in the Netlify dashboard for the `contact` function's logs - the `console.error` lines there say why (missing env var, `EAUTH` for a bad address/App Password, etc.).
 
 GitHub Pages can show the site but cannot send the contact requests.
 
