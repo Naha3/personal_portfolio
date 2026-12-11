@@ -160,7 +160,7 @@
         var size = (11 + 7 * q.scale * q.scale) * FS;
         var alpha = 0.18 + 0.82 * Math.pow(1 - q.depth, 1.5);
         var isHover = q === hover;
-        ctx.font = (isHover || q.depth < 0.3 ? '700 ' : '500 ') + (isHover ? size * 1.2 : size).toFixed(1) + 'px Poppins, Roboto, sans-serif';
+        ctx.font = (isHover || q.depth < 0.3 ? '700 ' : '500 ') + (isHover ? size * 1.2 : size).toFixed(1) + 'px "Instrument Sans", Poppins, sans-serif';
         if (isHover) {
           ctx.fillStyle = '#ffffff';
           ctx.shadowColor = accent; ctx.shadowBlur = 18;
