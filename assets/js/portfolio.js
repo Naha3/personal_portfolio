@@ -15,7 +15,7 @@
   var timeline = document.querySelector('.timeline');
   var line = document.querySelector('.rail i');
   var jobs = all('.job');
-  var map = document.querySelector('.map');
+  var system = document.querySelector('.system');
   var queued = false;
 
   function update() {
@@ -46,7 +46,7 @@
     });
 
     var drift = !still.matches && window.innerWidth > 880 ? Math.min(window.scrollY * 0.06, 28) : 0;
-    map.style.translate = '0 ' + drift + 'px';
+    system.style.translate = '0 ' + drift + 'px';
   }
 
   function queue() {
@@ -74,15 +74,38 @@
     });
   }
 
-  /* ---------- hero map ---------- */
+  /* ---------- hero diagram ---------- */
   var nodes = all('.node');
   var says = document.querySelector('[data-says-box]');
+  var wires = all('.links .path');
+
+  function light(id) {
+    wires.forEach(function (wire) { wire.classList.toggle('on', wire.id === id); });
+  }
+  var pressed = function () { return document.querySelector('.node[aria-pressed="true"]').dataset.link; };
+
   nodes.forEach(function (node) {
     node.addEventListener('click', function () {
       nodes.forEach(function (other) { other.setAttribute('aria-pressed', String(other === node)); });
+      light(node.dataset.link);
       says.textContent = node.dataset.says;
     });
+    ['pointerenter', 'focus'].forEach(function (name) {
+      node.addEventListener(name, function () { light(node.dataset.link); });
+    });
+    ['pointerleave', 'blur'].forEach(function (name) {
+      node.addEventListener(name, function () { light(pressed()); });
+    });
   });
+
+  // the travelling signals stop while the diagram is off screen
+  var wiring = document.querySelector('.links');
+  if ('IntersectionObserver' in window && wiring.pauseAnimations) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) wiring.unpauseAnimations();
+      else wiring.pauseAnimations();
+    }).observe(wiring);
+  }
 
   /* ---------- case studies, each with its own shareable address ---------- */
   var plainUrl = function () { return window.location.pathname + window.location.search; };

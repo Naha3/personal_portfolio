@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Newsreader:opsz,wght@6..72,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/portfolio.css">
   <noscript><style>
     dialog { display: block; position: static; margin: 0 0 16px; max-height: none; }
@@ -79,19 +79,30 @@
     </div>
 
     <div class="hero-map">
-      <div class="map">
-        <p>How my work fits together. Choose a part.</p>
-        <div class="nodes">
-          <button type="button" class="node" aria-pressed="true" data-says="Apex, Lightning Web Components, SOQL and Flows for business logic, screens and automated processes."><img src="assets/img/stack/salesforce.svg" alt="" width="26" height="26">Salesforce<small>Platform and CRM</small></button>
-          <span class="wire" aria-hidden="true"></span>
-          <button type="button" class="node" aria-pressed="false" data-says="REST APIs with NestJS and FastAPI that move data between Salesforce and other systems."><img src="assets/img/stack/nestjs.svg" alt="" width="26" height="26">Integration APIs<small>NestJS and FastAPI</small></button>
-          <span class="wire v" aria-hidden="true"></span><span></span><span class="wire v" aria-hidden="true"></span>
-          <button type="button" class="node" aria-pressed="false" data-says="Deep learning models and automation that take over repetitive work."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="12" r="2.4"/><path d="M7.200 7.200 16.800 11M7.200 16.800 16.800 13"/></svg>AI automation<small>Python and CNNs</small></button>
-          <span class="wire" aria-hidden="true"></span>
-          <button type="button" class="node" aria-pressed="false" data-says="Responsive web applications with Next.js and Angular for the people using the system."><img src="assets/img/stack/nextjs.svg" alt="" width="26" height="26">Web apps<small>Next.js and Angular</small></button>
-        </div>
-        <p class="says" data-says-box aria-live="polite">Apex, Lightning Web Components, SOQL and Flows for business logic, screens and automated processes.</p>
+      <div class="system" role="group" aria-label="How my work fits together. Choose a part to read about it.">
+        <svg class="links" viewBox="0 0 600 500" aria-hidden="true">
+          <path class="path" id="l-api" pathLength="1" style="--d:560" d="M272 190C272 112 250 80 188 80"/>
+          <path class="path" id="l-web" pathLength="1" style="--d:660" d="M328 190C328 112 350 80 412 80"/>
+          <path class="path" id="l-auto" pathLength="1" style="--d:760" d="M272 310C272 388 250 420 188 420"/>
+          <path class="path" id="l-ai" pathLength="1" style="--d:860" d="M328 310C328 388 350 420 412 420"/>
+          <circle class="port" cx="188" cy="80" r="4.5"/>
+          <circle class="port" cx="412" cy="80" r="4.5"/>
+          <circle class="port" cx="188" cy="420" r="4.5"/>
+          <circle class="port" cx="412" cy="420" r="4.5"/>
+          <circle class="signal" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="1.8s"/><animateMotion dur="3.6s" begin="1.8s" repeatCount="indefinite"><mpath href="#l-api"/></animateMotion></circle>
+          <circle class="signal" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="2.7s"/><animateMotion dur="3.6s" begin="2.7s" repeatCount="indefinite"><mpath href="#l-web"/></animateMotion></circle>
+          <circle class="signal" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="3.6s"/><animateMotion dur="3.6s" begin="3.6s" repeatCount="indefinite"><mpath href="#l-auto"/></animateMotion></circle>
+          <circle class="signal" r="3.5" opacity="0"><set attributeName="opacity" to="1" begin="4.5s"/><animateMotion dur="3.6s" begin="4.5s" repeatCount="indefinite"><mpath href="#l-ai"/></animateMotion></circle>
+        </svg>
+        <span class="ring one" aria-hidden="true"></span>
+        <span class="ring two" aria-hidden="true"></span>
+        <button type="button" class="node core" style="--d:380" aria-pressed="true" data-link="" data-says="Apex, Lightning Web Components, SOQL and Flows for business logic, screens and automated processes."><img src="assets/img/stack/salesforce.svg" alt="" width="38" height="38"><span>Salesforce CRM<small>Apex and Lightning</small></span></button>
+        <button type="button" class="node" style="left:17%;top:16%;--d:620" aria-pressed="false" data-link="l-api" data-says="REST APIs with NestJS and FastAPI that move data between Salesforce and other systems."><img src="assets/img/stack/nestjs.svg" alt="" width="24" height="24">APIs and integrations<small>NestJS and FastAPI</small></button>
+        <button type="button" class="node" style="left:83%;top:16%;--d:720" aria-pressed="false" data-link="l-web" data-says="Responsive web applications with Next.js and Angular for the people using the system."><img src="assets/img/stack/nextjs.svg" alt="" width="24" height="24">Web applications<small>Next.js and Angular</small></button>
+        <button type="button" class="node" style="left:17%;top:84%;--d:820" aria-pressed="false" data-link="l-auto" data-says="Flows, triggers and scheduled jobs that run business processes without manual handoffs."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4M4 4v4h4M4 13a8 8 0 0 0 14.5 4M20 20v-4h-4"/></svg>Automation<small>Flows and triggers</small></button>
+        <button type="button" class="node" style="left:83%;top:84%;--d:920" aria-pressed="false" data-link="l-ai" data-says="Deep learning models and automation that take over repetitive work."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7 7.1 17 11M7 16.9 17 13"/></svg>AI services<small>Python and CNNs</small></button>
       </div>
+      <p class="says" data-says-box aria-live="polite">Apex, Lightning Web Components, SOQL and Flows for business logic, screens and automated processes.</p>
     </div>
   </div>
 
