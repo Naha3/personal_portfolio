@@ -1,6 +1,11 @@
 [build]
   functions = "netlify/functions"
 
+[build.environment]
+  # These are not secrets: the mail host is public knowledge, and the address is the contact
+  # address shown on the page. SMTP_PASS is deliberately not listed, so it is still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "SMTP_HOST,SMTP_PORT,SMTP_USER,CONTACT_TO"
+
 [functions]
   node_bundler = "esbuild"
 
